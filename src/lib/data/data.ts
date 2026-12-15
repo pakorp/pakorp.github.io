@@ -373,7 +373,8 @@ export const personalInfo = {
             name: "Homelab Infrastructure (WIP)",
             description: "Enterprise-grade homelab featuring OPNSense router and K3s cluster on Proxmox VE9 across 3 nodes. Implements GitOps principles, orchestration and provisioning. Cluster uses Helm charts and ArgoCD as a foundation.",
             imageUrl: "/projects/homelab-diagram.png",
-            liveUrl: "https://status.vilde.dev/status/general",
+            // status.vilde.dev is behind Authentik (private); the public view is the Grafana dashboard.
+            liveUrl: "https://metrics.vilde.dev/",
             //liveUrl: "https://status.vilde.dev", 
             githubUrl: "null",
             //githubUrl: "https://github.com/pakorp/vilde-homelab",
