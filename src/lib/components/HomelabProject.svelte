@@ -1,6 +1,9 @@
 <script lang="ts">
   import { personalInfo } from '$lib/data/data';
   const homelab = personalInfo.homelabProject;
+  const live = homelab.liveStatus;
+  // A badge that can't load (cluster down or unreachable) is hidden rather than shown broken.
+  let failed: Record<string, boolean> = $state({});
 </script>
 
 <section class="mb-16">
@@ -28,6 +31,34 @@
             </span>
           {/each}
         </div>
+
+        {#if live}
+          <div class="mt-6">
+            <p class="text-xs font-bold uppercase tracking-wide {homelab.theme.textColors.clickHint} mb-2">{live.heading}</p>
+            <div class="flex flex-wrap gap-2">
+              {#each live.apps as app (app)}
+                {#if !failed[app]}
+                  <img
+                    src="{live.badgeBase}?name={encodeURIComponent(app)}&showAppName=true"
+                    alt="{app}: ArgoCD sync and health status"
+                    width="131"
+                    height="40"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                    class="h-10 w-auto"
+                    onerror={() => (failed[app] = true)}
+                  />
+                {/if}
+              {/each}
+            </div>
+            <a
+              href={live.dashboard.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-block mt-3 text-sm font-semibold text-white underline underline-offset-4 hover:text-cyan-100"
+            >{live.dashboard.text} &rarr;</a>
+          </div>
+        {/if}
       </div>
       
       <div class="lg:w-96 flex-shrink-0">

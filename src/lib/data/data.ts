@@ -30,6 +30,17 @@ export const personalInfo = {
             "Kubernetes",
             "Network Architecture"
         ],
+        // Live ArgoCD sync/health badges served by the cluster itself (badges.vilde.dev only
+        // exposes /api/badge) and the public read-only Grafana dashboard.
+        liveStatus: {
+            heading: "Live from the cluster",
+            badgeBase: "https://badges.vilde.dev/api/badge",
+            apps: ["portfolio", "argocd", "kube-prometheus-stack", "longhorn", "cert-manager", "vault"],
+            dashboard: {
+                url: "https://metrics.vilde.dev/",
+                text: "Open the live dashboard"
+            }
+        },
         theme: {
             gradient: "from-blue-600 via-cyan-500 to-teal-600",
             borderColor: "border-cyan-300",

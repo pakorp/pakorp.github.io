@@ -27,7 +27,7 @@ const config = {
         'default-src': ['self'],
         'script-src': ['self'],
         'style-src': ['self', 'unsafe-inline'],
-        'img-src': ['self', 'data:'],
+        'img-src': ['self', 'data:', 'https://badges.vilde.dev'],
         'font-src': ['self'],
         'connect-src': ['self'],
         'object-src': ['none'],
