@@ -19,6 +19,22 @@ const config = {
 		precompress: false,
 		strict: true
 		}),
+    // Content-Security-Policy as a <meta> tag with hashes of SvelteKit's inline scripts.
+    // frame-ancestors can't be set in <meta>; nginx sends it (deploy/security-headers.conf).
+    csp: {
+      mode: 'hash',
+      directives: {
+        'default-src': ['self'],
+        'script-src': ['self'],
+        'style-src': ['self', 'unsafe-inline'],
+        'img-src': ['self', 'data:'],
+        'font-src': ['self'],
+        'connect-src': ['self'],
+        'object-src': ['none'],
+        'base-uri': ['self'],
+        'form-action': ['self']
+      }
+    },
     paths: {
       base: '' // <--- empty for user/organization sites
     }
