@@ -6,11 +6,18 @@
 	const current = personalInfo.experience[0];
 	// "IT Services Change & Release Specialist (Digital Services)" → without the parenthesis.
 	const role = current.title.replace(/\s*\(.*\)$/, '');
+	// One colour per highlight tile, in the site's card palette.
+	const tiles = [
+		'from-blue-600 to-cyan-500 border-cyan-300',
+		'from-amber-500 to-yellow-500 border-amber-300',
+		'from-teal-600 to-green-600 border-teal-300',
+		'from-purple-600 to-pink-500 border-pink-300'
+	];
 </script>
 
-<section class="pt-4 pb-20 sm:pt-12">
+<section class="pt-2 pb-16 sm:pt-6">
 	<p
-		class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-xs text-zinc-400"
+		class="inline-flex items-center gap-2 rounded-full border border-cyan-300/40 bg-cyan-400/15 px-3 py-1 text-xs font-semibold text-cyan-100"
 	>
 		<span class="relative flex h-2 w-2">
 			<span
@@ -21,19 +28,19 @@
 		{role} · {current.company}
 	</p>
 
-	<h1 class="mt-6 text-5xl font-semibold tracking-tight text-zinc-50 sm:text-7xl">{name}</h1>
-	<p class="mt-4 text-xl text-zinc-300 sm:text-2xl">
-		{title} <span class="text-zinc-600">/</span>
-		<span class="text-cyan-300">{subtitle}</span>
-	</p>
-	<p class="mt-6 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-		{personalInfo.summary}
-	</p>
+	<h1
+		class="mt-6 bg-gradient-to-r from-cyan-300 via-blue-400 to-indigo-400 bg-clip-text pb-2 text-5xl font-bold tracking-tight text-transparent sm:text-7xl"
+	>
+		{name}
+	</h1>
+	<p class="mt-2 text-2xl font-light text-white sm:text-3xl">{title}</p>
+	<p class="mt-1 text-lg text-cyan-300">{subtitle}</p>
+	<p class="mt-6 max-w-2xl text-lg leading-relaxed text-blue-100/80">{personalInfo.summary}</p>
 
 	<div class="mt-8 flex flex-wrap items-center gap-3">
 		<a
 			href="mailto:{email}"
-			class="inline-flex items-center gap-2 rounded-lg bg-cyan-400 px-4 py-2.5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-cyan-300"
+			class="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-500 px-5 py-3 text-sm font-bold text-white shadow-xl transition-all hover:scale-105 hover:shadow-2xl"
 		>
 			<Icon name="mail" /> Get in touch
 		</a>
@@ -41,7 +48,7 @@
 			href="https://{github}"
 			target="_blank"
 			rel="noopener noreferrer"
-			class="inline-flex items-center gap-2 rounded-lg bg-white/5 px-4 py-2.5 text-sm font-medium text-zinc-200 ring-1 ring-white/10 transition-colors hover:bg-white/10"
+			class="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-bold text-black shadow-xl transition-all hover:scale-105 hover:bg-gray-100"
 		>
 			<Icon name="github" /> GitHub
 		</a>
@@ -49,24 +56,28 @@
 			href="https://{linkedin}"
 			target="_blank"
 			rel="noopener noreferrer"
-			class="inline-flex items-center gap-2 rounded-lg bg-white/5 px-4 py-2.5 text-sm font-medium text-zinc-200 ring-1 ring-white/10 transition-colors hover:bg-white/10"
+			class="inline-flex items-center gap-2 rounded-lg bg-blue-700 px-5 py-3 text-sm font-bold text-white shadow-xl transition-all hover:scale-105 hover:bg-blue-600"
 		>
 			<Icon name="linkedin" /> LinkedIn
 		</a>
-		<span class="inline-flex items-center gap-1.5 px-1 text-sm text-zinc-500">
+		<span
+			class="inline-flex items-center gap-1.5 rounded-full bg-blue-100/15 px-4 py-2 text-sm font-medium text-blue-100"
+		>
 			<Icon name="pin" class="h-4 w-4" />
 			{location}
 		</span>
 	</div>
 
-	<dl
-		class="mt-14 grid gap-px overflow-hidden rounded-xl bg-white/10 ring-1 ring-white/10 sm:grid-cols-2 lg:grid-cols-4"
-	>
-		{#each personalInfo.highlights as h (h.label)}
+	<dl class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+		{#each personalInfo.highlights as h, i (h.label)}
 			<!-- Label after the value visually, but first for screen readers (dt before dd). -->
-			<div class="flex flex-col-reverse bg-zinc-950 p-5">
-				<dt class="mt-1 text-sm text-zinc-500">{h.label}</dt>
-				<dd class="font-mono text-2xl font-semibold text-zinc-100">{h.value}</dd>
+			<div
+				class="flex flex-col-reverse rounded-xl border-2 bg-gradient-to-br p-5 shadow-xl {tiles[
+					i % tiles.length
+				]}"
+			>
+				<dt class="mt-1 text-sm font-medium text-white/90">{h.label}</dt>
+				<dd class="text-3xl font-bold text-white drop-shadow-sm">{h.value}</dd>
 			</div>
 		{/each}
 	</dl>

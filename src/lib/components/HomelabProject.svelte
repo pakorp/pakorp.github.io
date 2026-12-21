@@ -3,8 +3,6 @@
 	const homelab = personalInfo.homelabProject;
 	const live = homelab.liveStatus;
 	import { onMount } from 'svelte';
-	import Icon from '#lib/components/icons/Icon.svelte';
-	import SectionHeading from '#lib/components/SectionHeading.svelte';
 	// Badges are shown only once they have loaded, and the whole block (heading included) only
 	// when at least one has: a badge that can't load (cluster down, or a browser blocking it,
 	// e.g. Chrome's Local Network Access at home) never shows as broken, empty or alt text.
@@ -16,81 +14,128 @@
 	onMount(() => (mounted = true));
 </script>
 
-<section class="mb-20">
-	<SectionHeading index="01" title="Featured project" />
-	<article
-		class="grid overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/50 lg:grid-cols-5"
+<section class="mb-16">
+	<div
+		class="bg-gradient-to-r {homelab.theme.gradient} rounded-2xl border-4 p-8 shadow-2xl {homelab
+			.theme.borderColor} relative overflow-hidden"
 	>
-		<div class="p-6 sm:p-8 lg:col-span-3">
-			<p class="font-mono text-xs tracking-wider text-cyan-400 uppercase">{homelab.subtitle}</p>
-			<h3 class="mt-2 text-2xl font-semibold tracking-tight text-zinc-50 sm:text-3xl">
-				{homelab.title}
-			</h3>
-			<p class="mt-4 leading-relaxed text-zinc-400">{homelab.description}</p>
+		<div class="absolute bottom-0 left-0 -mb-32 -ml-32 h-64 w-64 rounded-full bg-white/10"></div>
+		<div class="absolute top-0 right-0 -mt-24 -mr-24 h-48 w-48 rounded-full bg-white/5"></div>
 
-			<ul class="mt-6 flex flex-wrap gap-2">
-				{#each homelab.tags as tag (tag)}
-					<li
-						class="rounded-md bg-white/5 px-2 py-1 font-mono text-xs text-zinc-300 ring-1 ring-white/10"
+		<div class="relative flex flex-col items-center gap-8 lg:flex-row">
+			<div class="flex-1">
+				<div
+					class="inline-flex items-center gap-2 {homelab.theme
+						.badgeBackground} mb-4 rounded-full px-4 py-2 backdrop-blur-sm"
+				>
+					<svg
+						class="h-6 w-6 {homelab.theme.badgeTextColor}"
+						fill="none"
+						stroke="currentColor"
+						viewBox="0 0 24 24"
 					>
-						{tag}
-					</li>
-				{/each}
-			</ul>
-
-			{#if live}
-				<div class="mt-8 border-t border-white/5 pt-6">
-					<div class={{ hidden: !anyLoaded }}>
-						<p class="mb-3 font-mono text-xs tracking-wider text-zinc-500 uppercase">
-							{live.heading}
-						</p>
-						<div class="flex flex-wrap gap-2">
-							{#each live.apps as app (app)}
-								{#if mounted && !failed[app]}
-									<img
-										src="{live.badgeBase}?name={encodeURIComponent(app)}&showAppName=true"
-										alt="{app}: ArgoCD sync and health status"
-										width="131"
-										height="40"
-										referrerpolicy="no-referrer"
-										class={['h-8 w-auto', { hidden: !loaded[app] }]}
-										onload={() => (loaded[app] = true)}
-										onerror={() => (failed[app] = true)}
-									/>
-								{/if}
-							{/each}
-						</div>
-					</div>
-					<a
-						href={live.dashboard.url}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="group mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-cyan-300 hover:text-cyan-200"
-					>
-						{live.dashboard.text}
-						<Icon name="arrow" class="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-					</a>
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							stroke-width="2"
+							d={homelab.badge.icon}
+						/>
+					</svg>
+					<span class="{homelab.theme.badgeTextColor} text-sm font-bold">{homelab.badge.text}</span>
 				</div>
-			{/if}
-		</div>
 
-		<a
-			href={homelab.image.src}
-			target="_blank"
-			rel="noopener"
-			class="group flex flex-col justify-center gap-3 border-t border-white/10 bg-zinc-950/50 p-6 lg:col-span-2 lg:border-t-0 lg:border-l"
-		>
-			<img
-				src={homelab.image.src}
-				alt={homelab.image.alt}
-				width={homelab.image.width}
-				height={homelab.image.height}
-				loading="lazy"
-				class="w-full rounded-lg bg-white p-2 opacity-90 ring-1 ring-white/10 transition group-hover:opacity-100"
-			/>
-			<span class="text-center font-mono text-xs text-zinc-500 group-hover:text-zinc-300">
-				Network diagram · open full size ↗
-			</span>
-		</a>
-	</article>
+				<h2 class="text-4xl font-bold {homelab.theme.textColors.title} mb-3">{homelab.title}</h2>
+				<p class="text-xl {homelab.theme.textColors.subtitle} mb-2 font-medium">
+					{homelab.subtitle}
+				</p>
+				<p class="{homelab.theme.textColors.description} mb-4">{homelab.description}</p>
+
+				<div class="flex flex-wrap gap-2">
+					{#each homelab.tags as tag (tag)}
+						<span
+							class="px-3 py-1 {homelab.theme
+								.tagBackground} rounded-full text-xs font-bold text-white backdrop-blur-sm"
+						>
+							{tag}
+						</span>
+					{/each}
+				</div>
+
+				{#if live}
+					<div class="mt-6">
+						<div class={{ hidden: !anyLoaded }}>
+							<p
+								class="text-xs font-bold tracking-wide uppercase {homelab.theme.textColors
+									.clickHint} mb-2"
+							>
+								{live.heading}
+							</p>
+							<div class="flex flex-wrap gap-2">
+								{#each live.apps as app (app)}
+									{#if mounted && !failed[app]}
+										<img
+											src="{live.badgeBase}?name={encodeURIComponent(app)}&showAppName=true"
+											alt="{app}: ArgoCD sync and health status"
+											width="131"
+											height="40"
+											referrerpolicy="no-referrer"
+											class={['h-10 w-auto', { hidden: !loaded[app] }]}
+											onload={() => (loaded[app] = true)}
+											onerror={() => (failed[app] = true)}
+										/>
+									{/if}
+								{/each}
+							</div>
+						</div>
+						<a
+							href={live.dashboard.url}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="mt-3 inline-block text-sm font-semibold text-white underline underline-offset-4 hover:text-cyan-100"
+						>
+							{live.dashboard.text} &rarr;
+						</a>
+					</div>
+				{/if}
+			</div>
+
+			<div class="flex-shrink-0 lg:w-96">
+				<a
+					href={homelab.image.src}
+					target="_blank"
+					rel="noopener"
+					class="group relative block cursor-zoom-in"
+				>
+					<img
+						src={homelab.image.src}
+						alt={homelab.image.alt}
+						width={homelab.image.width}
+						height={homelab.image.height}
+						loading="lazy"
+						class="w-full rounded-xl border-4 border-white/50 bg-white/10 p-4 shadow-2xl transition-transform group-hover:scale-105"
+					/>
+					<div
+						class="pointer-events-none absolute inset-0 flex items-center justify-center rounded-xl bg-black/0 opacity-75 transition-all group-hover:bg-black/20"
+					>
+						<svg
+							class="h-16 w-16 text-white opacity-75 transition-opacity group-hover:opacity-100"
+							fill="none"
+							stroke="currentColor"
+							viewBox="0 0 24 24"
+						>
+							<path
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								stroke-width="2"
+								d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"
+							/>
+						</svg>
+					</div>
+				</a>
+				<p class="text-center text-xs {homelab.theme.textColors.clickHint} mt-2">
+					Click to enlarge
+				</p>
+			</div>
+		</div>
+	</div>
 </section>

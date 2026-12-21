@@ -7,7 +7,12 @@ describe('/+page.svelte', () => {
 	it('renders the main sections', async () => {
 		await render(Page);
 
-		for (const name of ['Featured project', 'Skills', 'Experience', 'Education', 'Languages']) {
+		for (const name of [
+			'Technical Competencies & Skills',
+			'Professional Experience',
+			'Education',
+			'Languages'
+		]) {
 			await expect.element(page.getByRole('heading', { name, exact: true })).toBeInTheDocument();
 		}
 	});

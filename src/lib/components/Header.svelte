@@ -12,11 +12,13 @@
 	const isCurrent = (href: string) => page.url.pathname === href;
 </script>
 
-<header class="sticky top-0 z-50 border-b border-white/5 bg-zinc-950/75 backdrop-blur-md">
-	<div class="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-5 sm:px-8">
-		<a href={resolve('/')} class="flex items-center gap-2.5 font-semibold text-zinc-100">
+<header
+	class="sticky top-0 z-50 border-b-4 border-indigo-400 bg-gradient-to-r from-cyan-500 to-blue-500 text-white shadow-2xl"
+>
+	<div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-6">
+		<a href={resolve('/')} class="flex items-center gap-2.5 font-bold text-white drop-shadow-sm">
 			<span
-				class="grid h-7 w-7 place-items-center rounded-md bg-cyan-400/10 font-mono text-xs font-bold text-cyan-300 ring-1 ring-cyan-400/30"
+				class="grid h-7 w-7 place-items-center rounded-md bg-white/20 font-mono text-xs font-bold text-white ring-1 ring-white/40"
 			>
 				PK
 			</span>
@@ -31,20 +33,20 @@
 					class={[
 						'rounded-md px-2.5 py-1.5 transition-colors',
 						isCurrent(link.href)
-							? 'bg-white/5 text-zinc-100'
-							: 'text-zinc-400 hover:bg-white/5 hover:text-zinc-100'
+							? 'bg-white/25 font-semibold text-white shadow-sm'
+							: 'text-blue-50 hover:bg-white/15 hover:text-white'
 					]}
 				>
 					{link.label}
 				</a>
 			{/each}
-			<span class="mx-1 hidden h-4 w-px bg-white/10 sm:block"></span>
+			<span class="mx-1 hidden h-4 w-px bg-white/30 sm:block"></span>
 			<a
 				href="https://{personalInfo.basic.github}"
 				target="_blank"
 				rel="noopener noreferrer"
 				aria-label="GitHub"
-				class="hidden rounded-md p-1.5 text-zinc-400 transition-colors hover:bg-white/5 hover:text-zinc-100 sm:block"
+				class="hidden rounded-md p-1.5 text-blue-50 transition-colors hover:bg-white/15 hover:text-white sm:block"
 			>
 				<Icon name="github" />
 			</a>
