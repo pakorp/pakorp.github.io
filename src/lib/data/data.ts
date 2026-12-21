@@ -1,12 +1,9 @@
-import type { ThemeColor } from '#lib/theme.ts';
-
 // Shape of the CV data, so a typo or missing field fails `npm run check` instead of rendering blank.
 export interface Skill {
 	name: string;
-	color: string;
 }
 export interface Banner {
-	badge: { icon: string; text: string };
+	badge: { text: string };
 	title: string;
 	subtitle: string;
 	description: string;
@@ -18,25 +15,6 @@ export interface Banner {
 		apps: string[];
 		dashboard: { url: string; text: string };
 	};
-	theme: {
-		gradient: string;
-		borderColor: string;
-		badgeBackground: string;
-		badgeTextColor: string;
-		tagBackground: string;
-		textColors: { title: string; subtitle: string; description: string; clickHint?: string };
-	};
-}
-/** Card colours as Tailwind palette names (e.g. "blue-600"), resolved by $lib/theme. */
-export interface CardTheme {
-	gradientFrom: ThemeColor;
-	gradientVia: ThemeColor;
-	gradientTo: ThemeColor;
-	borderColor: ThemeColor;
-	badgeTextColor: ThemeColor;
-	textPrimaryColor: ThemeColor;
-	textSecondaryColor: ThemeColor;
-	accentColor: ThemeColor;
 }
 export interface PersonalInfo {
 	basic: {
@@ -53,7 +31,7 @@ export interface PersonalInfo {
 	summary: string;
 	/** Headline numbers shown under the intro on the home page. */
 	highlights: { value: string; label: string }[];
-	coreCompetencies: { icon: string; title: string; skills: Skill[] }[];
+	coreCompetencies: { title: string; skills: Skill[] }[];
 	experience: {
 		title: string;
 		company: string;
@@ -62,17 +40,16 @@ export interface PersonalInfo {
 		period: string;
 		achievements: string[];
 	}[];
-	technicalSkills: Record<string, { bgColor: string; borderColor: string; skills: Skill[] }>;
+	technicalSkills: Record<string, { skills: Skill[] }>;
 	education: {
 		institution: string;
-		background?: string;
 		degree: string;
 		location: string;
 		period: string;
 		distinction?: string;
 		details: string[];
 	}[];
-	languages: { lang: string; level: string; flag: string }[];
+	languages: { lang: string; level: string }[];
 	certifications: string[];
 	certificationsPage: {
 		name: string;
@@ -82,7 +59,6 @@ export interface PersonalInfo {
 		imageUrl: string;
 		pdfUrl: string;
 		tags: string[];
-		theme: CardTheme;
 	}[];
 	projectsPage: {
 		name: string;
@@ -91,7 +67,6 @@ export interface PersonalInfo {
 		liveUrl?: string;
 		githubUrl?: string;
 		tags: string[];
-		theme: CardTheme;
 	}[];
 }
 
@@ -108,7 +83,6 @@ export const personalInfo: PersonalInfo = {
 
 	homelabProject: {
 		badge: {
-			icon: 'M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z',
 			text: 'HOMELAB PROJECT'
 		},
 		title: 'Homelab Infrastructure',
@@ -132,25 +106,11 @@ export const personalInfo: PersonalInfo = {
 				url: 'https://metrics.vilde.dev/',
 				text: 'Open the live dashboard'
 			}
-		},
-		theme: {
-			gradient: 'from-blue-600 via-cyan-500 to-teal-600',
-			borderColor: 'border-cyan-300',
-			badgeBackground: 'bg-white/30',
-			badgeTextColor: 'text-blue-900',
-			tagBackground: 'bg-white/20',
-			textColors: {
-				title: 'text-white',
-				subtitle: 'text-cyan-100',
-				description: 'text-cyan-50',
-				clickHint: 'text-cyan-200'
-			}
 		}
 	},
 
 	koodAchievement: {
 		badge: {
-			icon: 'M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z',
 			text: 'TOP ACHIEVEMENT'
 		},
 		title: 'Graduated #1 at kood/Jõhvi',
@@ -163,19 +123,7 @@ export const personalInfo: PersonalInfo = {
 			width: 408,
 			height: 306
 		},
-		tags: ['Go', 'NodeJS&JavaScript', 'React', 'Terraform&Ansible', 'Kubernetes'],
-		theme: {
-			gradient: 'from-amber-500 via-yellow-500 to-amber-600',
-			borderColor: 'border-amber-300',
-			badgeBackground: 'bg-white/30',
-			badgeTextColor: 'text-amber-900',
-			tagBackground: 'bg-white/20',
-			textColors: {
-				title: 'text-white',
-				subtitle: 'text-amber-100',
-				description: 'text-amber-50'
-			}
-		}
+		tags: ['Go', 'NodeJS&JavaScript', 'React', 'Terraform&Ansible', 'Kubernetes']
 	},
 
 	summary:
@@ -189,45 +137,41 @@ export const personalInfo: PersonalInfo = {
 
 	coreCompetencies: [
 		{
-			icon: '☸️',
 			title: 'DevOps & Orchestration',
 			skills: [
-				{ name: 'K8s (Kubernetes)', color: 'bg-blue-600 text-white' },
-				{ name: 'K3s (Kubernetes)', color: 'bg-blue-500 text-white' },
-				{ name: 'ArgoCD', color: 'bg-orange-600 text-white' },
-				{ name: 'Docker', color: 'bg-sky-600 text-white' },
-				{ name: 'High Availability Design', color: 'bg-purple-600 text-white' },
-				{ name: 'Containerization', color: 'bg-cyan-600 text-white' }
+				{ name: 'K8s (Kubernetes)' },
+				{ name: 'K3s (Kubernetes)' },
+				{ name: 'ArgoCD' },
+				{ name: 'Docker' },
+				{ name: 'High Availability Design' },
+				{ name: 'Containerization' }
 			]
 		},
 		{
-			icon: '🔧',
 			title: 'Infrastructure as Code',
 			skills: [
-				{ name: 'Terraform', color: 'bg-purple-600 text-white' },
-				{ name: 'Ansible', color: 'bg-red-600 text-white' },
-				{ name: 'Declarative Provisioning', color: 'bg-indigo-600 text-white' },
-				{ name: 'Cloud Architecture', color: 'bg-cyan-600 text-white' }
+				{ name: 'Terraform' },
+				{ name: 'Ansible' },
+				{ name: 'Declarative Provisioning' },
+				{ name: 'Cloud Architecture' }
 			]
 		},
 		{
-			icon: '☁️',
 			title: 'Cloud & Virtualization',
 			skills: [
-				{ name: 'GCP', color: 'bg-blue-500 text-white' },
-				{ name: 'Proxmox VE', color: 'bg-orange-600 text-white' },
-				{ name: 'KVM/QEMU', color: 'bg-red-600 text-white' },
-				{ name: 'Xen Hypervisor', color: 'bg-blue-700 text-white' },
-				{ name: 'VirtualBox', color: 'bg-sky-600 text-white' }
+				{ name: 'GCP' },
+				{ name: 'Proxmox VE' },
+				{ name: 'KVM/QEMU' },
+				{ name: 'Xen Hypervisor' },
+				{ name: 'VirtualBox' }
 			]
 		},
 		{
-			icon: '⚙️',
 			title: '8D Problem Solving',
 			skills: [
-				{ name: 'Root Cause Analysis', color: 'bg-blue-500 text-white' },
-				{ name: 'Blameless Postmortem', color: 'bg-orange-600 text-white' },
-				{ name: 'Failure Mode and Effects Analysis', color: 'bg-red-600 text-white' }
+				{ name: 'Root Cause Analysis' },
+				{ name: 'Blameless Postmortem' },
+				{ name: 'Failure Mode and Effects Analysis' }
 			]
 		}
 	],
@@ -304,59 +248,37 @@ export const personalInfo: PersonalInfo = {
 
 	technicalSkills: {
 		'Programming Languages': {
-			bgColor: 'bg-gradient-to-r from-emerald-400 to-cyan-400',
-			borderColor: 'border-green-300/30',
 			skills: [
-				{ name: 'Go', color: 'bg-green-700 text-white' },
-				{ name: 'Python', color: 'bg-green-600 text-white' },
-				{ name: 'JavaScript&Node.js', color: 'bg-green-500 text-gray-900' },
-				{ name: 'SvelteKit&Tailwind', color: 'bg-green-500 text-gray-900' },
-				{ name: 'Java', color: 'bg-green-600 text-white' }
+				{ name: 'Go' },
+				{ name: 'Python' },
+				{ name: 'JavaScript&Node.js' },
+				{ name: 'SvelteKit&Tailwind' },
+				{ name: 'Java' }
 			]
 		},
 		'CI/CD & Version Control': {
-			bgColor: 'bg-gradient-to-r from-amber-200 to-yellow-400',
-			borderColor: 'border-amber-300/30',
-			skills: [
-				{ name: 'GitHub', color: 'bg-gray-800 text-white' },
-				{ name: 'GitHub Actions', color: 'bg-blue-600 text-white' },
-				{ name: 'GitLab CI/CD', color: 'bg-teal-600 text-white' }
-			]
+			skills: [{ name: 'GitHub' }, { name: 'GitHub Actions' }, { name: 'GitLab CI/CD' }]
 		},
 		'Operating Systems': {
-			bgColor: 'bg-gradient-to-r from-blue-200 to-cyan-200',
-			borderColor: 'border-lime-300/30',
-			skills: [
-				{ name: 'Headless Linux (Debian, Ubuntu Server)', color: 'bg-yellow-500 text-gray-900' },
-				{ name: 'Windows', color: 'bg-blue-600 text-white' }
-			]
+			skills: [{ name: 'Headless Linux (Debian, Ubuntu Server)' }, { name: 'Windows' }]
 		},
 		'Design Patterns': {
-			bgColor: 'bg-gradient-to-r from-teal-200 to-teal-500',
-			borderColor: 'border-rose-300/30',
 			skills: [
-				{ name: 'RESTful APIs', color: 'bg-green-600 text-white' },
-				{ name: 'OOP', color: 'bg-purple-600 text-white' },
-				{ name: 'IaC', color: 'bg-indigo-600 text-white' },
-				{ name: 'HA Systems', color: 'bg-red-600 text-white' },
-				{ name: 'DRY', color: 'bg-indigo-600 text-white' }
+				{ name: 'RESTful APIs' },
+				{ name: 'OOP' },
+				{ name: 'IaC' },
+				{ name: 'HA Systems' },
+				{ name: 'DRY' }
 			]
 		},
 		'Databases & Diagramming': {
-			bgColor: 'bg-gradient-to-r from-amber-200 to-yellow-400',
-			borderColor: 'border-rose-300/30',
-			skills: [
-				{ name: 'PostgreSQL', color: 'bg-green-600 text-white' },
-				{ name: 'MermaidJS', color: 'bg-purple-600 text-white' },
-				{ name: 'ERDs', color: 'bg-teal-600 text-white' }
-			]
+			skills: [{ name: 'PostgreSQL' }, { name: 'MermaidJS' }, { name: 'ERDs' }]
 		}
 	},
 
 	education: [
 		{
 			institution: 'kood/Jõhvi',
-			background: '/img/education/bugnotafeature.jpeg',
 			degree: 'Full-Stack Web Developer /w DevOps Specialization',
 			location: 'Estonia',
 			period: '2024 - 2025',
@@ -368,7 +290,6 @@ export const personalInfo: PersonalInfo = {
 		},
 		{
 			institution: 'Tallinn University of Technology (TalTech)',
-			background: '/img/education/taltech.png',
 			degree: 'IT-Systems Development',
 			location: 'Estonia',
 			period: '2018',
@@ -377,9 +298,9 @@ export const personalInfo: PersonalInfo = {
 	],
 
 	languages: [
-		{ lang: 'English', level: 'C2 (Native)', flag: '🇬🇧' },
-		{ lang: 'Estonian', level: 'C2 (Native)', flag: '🇪🇪' },
-		{ lang: 'Russian', level: 'B1 (Intermediate)', flag: '🇷🇺' }
+		{ lang: 'English', level: 'C2 (Native)' },
+		{ lang: 'Estonian', level: 'C2 (Native)' },
+		{ lang: 'Russian', level: 'B1 (Intermediate)' }
 	],
 
 	certifications: [
@@ -396,18 +317,7 @@ export const personalInfo: PersonalInfo = {
 			description: 'Comprehensive Web Development course for Golang',
 			imageUrl: '/img/certs/Go Module Certificate.webp',
 			pdfUrl: '/img/certs/Go Module Certificate.pdf',
-			tags: ['Golang', 'Go templates', 'Docker', 'PostgreSQL'],
-			// Theme customization
-			theme: {
-				gradientFrom: 'blue-600',
-				gradientVia: 'indigo-600',
-				gradientTo: 'purple-600',
-				borderColor: 'blue-300',
-				badgeTextColor: 'blue-900',
-				textPrimaryColor: 'blue-100',
-				textSecondaryColor: 'blue-50',
-				accentColor: 'blue-200'
-			}
+			tags: ['Golang', 'Go templates', 'Docker', 'PostgreSQL']
 		},
 		{
 			name: 'DevOps Specialization',
@@ -417,17 +327,7 @@ export const personalInfo: PersonalInfo = {
 				'Advanced DevOps practices including ArgoCD, Helm charts, IaC - provisioning and orchestration and GitOps-centric workflows',
 			imageUrl: '/img/certs/DevOps Module Certificate.webp',
 			pdfUrl: '/img/certs/DevOps Module Certificate.pdf',
-			tags: ['Kubernetes', 'Terraform', 'Ansible', 'GitOps'],
-			theme: {
-				gradientFrom: 'cyan-600',
-				gradientVia: 'teal-600',
-				gradientTo: 'green-600',
-				borderColor: 'cyan-300',
-				badgeTextColor: 'cyan-900',
-				textPrimaryColor: 'cyan-100',
-				textSecondaryColor: 'cyan-50',
-				accentColor: 'cyan-200'
-			}
+			tags: ['Kubernetes', 'Terraform', 'Ansible', 'GitOps']
 		},
 		{
 			name: 'JavaScript&NodeJS',
@@ -436,17 +336,7 @@ export const personalInfo: PersonalInfo = {
 			description: 'Full-Stack Web Developer Training',
 			imageUrl: '/img/certs/JavaScript Module Certificate.webp',
 			pdfUrl: '/img/certs/JavaScript Module Certificate.pdf',
-			tags: ['JavaScript&Node.js', 'React', 'WebSocketIO'],
-			theme: {
-				gradientFrom: 'yellow-500',
-				gradientVia: 'orange-500',
-				gradientTo: 'red-600',
-				borderColor: 'yellow-300',
-				badgeTextColor: 'yellow-900',
-				textPrimaryColor: 'yellow-100',
-				textSecondaryColor: 'yellow-50',
-				accentColor: 'yellow-200'
-			}
+			tags: ['JavaScript&Node.js', 'React', 'WebSocketIO']
 		},
 		{
 			name: 'Kood/Jõhvi Batch Graduation',
@@ -456,17 +346,7 @@ export const personalInfo: PersonalInfo = {
 				'Full-stack style training featuring Go/JavaScript, Node.js, React, and modern web technologies',
 			imageUrl: '/img/certs/Paul Martin Korp Batch 4 Graduation Diploma.webp',
 			pdfUrl: '/img/certs/Paul Martin Korp Batch 4 Graduation Diploma.pdf',
-			tags: ['Go', 'JavaScript', 'Node.js', 'React'],
-			theme: {
-				gradientFrom: 'amber-500',
-				gradientVia: 'yellow-500',
-				gradientTo: 'amber-600',
-				borderColor: 'amber-300',
-				badgeTextColor: 'amber-900',
-				textPrimaryColor: 'amber-100',
-				textSecondaryColor: 'amber-50',
-				accentColor: 'amber-200'
-			}
+			tags: ['Go', 'JavaScript', 'Node.js', 'React']
 		}
 	],
 
@@ -479,36 +359,16 @@ export const personalInfo: PersonalInfo = {
 			// status.vilde.dev is behind Authentik (private); the public view is the Grafana dashboard.
 			liveUrl: 'https://metrics.vilde.dev/',
 			// githubUrl: "https://github.com/pakorp/vilde-homelab" (private for now)
-			tags: ['Kubernetes', 'Terraform', 'Ansible', 'Proxmox', 'OPNSense'],
-			theme: {
-				gradientFrom: 'cyan-600',
-				gradientVia: 'teal-600',
-				gradientTo: 'green-600',
-				borderColor: 'cyan-300',
-				badgeTextColor: 'cyan-900',
-				textPrimaryColor: 'cyan-100',
-				textSecondaryColor: 'cyan-50',
-				accentColor: 'cyan-200'
-			}
+			tags: ['Kubernetes', 'Terraform', 'Ansible', 'Proxmox', 'OPNSense']
 		},
 		{
 			name: 'Portfolio Website',
 			description:
 				'Responsive portfolio. Features dynamic routing, component-based architecture, and optimized performance with static site generation.',
 			imageUrl: '/img/portfolio.svg',
-			liveUrl: 'https://pakorp.github.io',
+			liveUrl: 'https://vilde.dev',
 			githubUrl: 'https://github.com/pakorp/pakorp.github.io',
-			tags: ['SvelteKit', 'TypeScript', 'TailwindCSS', 'Responsive Design'],
-			theme: {
-				gradientFrom: 'blue-600',
-				gradientVia: 'indigo-600',
-				gradientTo: 'purple-600',
-				borderColor: 'blue-300',
-				badgeTextColor: 'blue-900',
-				textPrimaryColor: 'blue-100',
-				textSecondaryColor: 'blue-50',
-				accentColor: 'blue-200'
-			}
+			tags: ['SvelteKit', 'TypeScript', 'TailwindCSS', 'Responsive Design']
 		}
 	]
 };
