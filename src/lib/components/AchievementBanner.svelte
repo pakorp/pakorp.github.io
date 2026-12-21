@@ -33,6 +33,8 @@
         <img 
           src={achievement.image.src}
           alt={achievement.image.alt}
+          width={achievement.image.width}
+          height={achievement.image.height}
           class="rounded-xl shadow-2xl border-4 border-white/50 w-full" 
         />
       </div>

@@ -7,28 +7,11 @@
     Education
   </h2>
   <div class="space-y-6">
-    {#each personalInfo.education as edu, index}
-      <div class="relative rounded-xl p-6 shadow-xl border-2 border-blue-200/40 hover:shadow-2xl transition-all overflow-hidden {index === 0 ? '' : 'bg-gradient-to-br from-blue-50/95 to-indigo-100/95'}">
-        <!-- Background image for kood/Jõhvi -->
-        {#if index === 0}
+    {#each personalInfo.education as edu (edu.institution)}
+      <div class="relative rounded-xl p-6 shadow-xl border-2 border-blue-200/40 hover:shadow-2xl transition-all overflow-hidden {edu.background ? '' : 'bg-gradient-to-br from-blue-50/95 to-indigo-100/95'}">
+        {#if edu.background}
           <div class="absolute inset-0 z-0">
-            <img 
-              src="/img/education/bugnotafeature.jpeg" 
-              alt="kood/Jõhvi background" 
-              class="w-full h-full object-cover"
-            />
-            <!-- White overlay to make text readable -->
-            <div class="absolute inset-0 bg-white/40"></div>
-          </div>
-        {/if}
-        
-        {#if index === 1}
-          <div class="absolute inset-0 z-0">
-            <img 
-              src="/img/education/taltech.png"
-              alt="TalTech background" 
-              class="w-full h-full object-cover"
-            />
+            <img src={edu.background} alt="" loading="lazy" class="w-full h-full object-cover" />
             <!-- White overlay to make text readable -->
             <div class="absolute inset-0 bg-white/40"></div>
           </div>

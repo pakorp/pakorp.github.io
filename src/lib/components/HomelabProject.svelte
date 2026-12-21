@@ -76,11 +76,15 @@
         <a 
           href={homelab.image.src}
           target="_blank"
+          rel="noopener"
           class="relative group block cursor-zoom-in"
         >
           <img 
             src={homelab.image.src}
             alt={homelab.image.alt}
+            width={homelab.image.width}
+            height={homelab.image.height}
+            loading="lazy"
             class="rounded-xl shadow-2xl border-4 border-white/50 w-full bg-white/10 p-4 transition-transform group-hover:scale-105" 
           />
           <div class="absolute inset-0 flex items-center justify-center opacity-75 bg-black/0 group-hover:bg-black/20 transition-all rounded-xl pointer-events-none">

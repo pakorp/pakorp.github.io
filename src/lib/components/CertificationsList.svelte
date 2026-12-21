@@ -1,48 +1,11 @@
 <script lang="ts">
   import { personalInfo } from '$lib/data/data';
   
-  // Tailwind color mapping
-  const colorMap: Record<string, string> = {
-    'yellow-500': '#eab308',
-    'yellow-100': '#fef9c3',
-    'yellow-50': '#fefce8',
-    'yellow-200': '#fef08a',
-    'yellow-300': '#fde047',
-    'yellow-900': '#713f12',
-    'orange-500': '#f97316',
-    'red-600': '#dc2626',
-    'blue-600': '#2563eb',
-    'indigo-600': '#4f46e5',
-    'purple-600': '#9333ea',
-    'blue-300': '#93c5fd',
-    'blue-900': '#1e3a8a',
-    'blue-100': '#dbeafe',
-    'blue-50': '#eff6ff',
-    'blue-200': '#bfdbfe',
-    'cyan-600': '#0891b2',
-    'teal-600': '#0d9488',
-    'green-600': '#16a34a',
-    'cyan-300': '#67e8f9',
-    'cyan-900': '#164e63',
-    'cyan-100': '#cffafe',
-    'cyan-50': '#ecfeff',
-    'cyan-200': '#a5f3fc',
-    'amber-500': '#f59e0b',
-    'amber-600': '#d97706',
-    'amber-300': '#fcd34d',
-    'amber-900': '#78350f',
-    'amber-100': '#fef3c7',
-    'amber-50': '#fffbeb',
-    'amber-200': '#fde68a',
-  };
-  
-  function getColor(colorName: string): string {
-    return colorMap[colorName] || '#000000';
-  }
+  import { getColor } from '$lib/theme';
 </script>
 
 <section class="space-y-8">
-  {#each personalInfo.certificationsPage as cert, index}
+  {#each personalInfo.certificationsPage as cert (cert.name)}
     <div 
       class="rounded-2xl shadow-2xl p-8 border-4 relative overflow-hidden"
       style="background: linear-gradient(to right, {getColor(cert.theme.gradientFrom)}, {getColor(cert.theme.gradientVia)}, {getColor(cert.theme.gradientTo)}); border-color: {getColor(cert.theme.borderColor)};"
@@ -75,11 +38,15 @@
           <a 
             href={cert.pdfUrl}
             target="_blank"
+            rel="noopener"
             class="relative group block cursor-zoom-in"
           >
             <img 
               src={cert.imageUrl}
-              alt="{cert.name} Certificate" 
+              alt="{cert.name} certificate"
+              width="1200"
+              height="849"
+              loading="lazy"
               class="rounded-xl shadow-2xl border-4 border-white/50 w-full bg-white/10 p-4 transition-transform group-hover:scale-105" 
             />
             <div class="absolute inset-0 flex items-center justify-center opacity-0 bg-black/0 group-hover:bg-black/30 group-hover:opacity-100 transition-all rounded-xl pointer-events-none">

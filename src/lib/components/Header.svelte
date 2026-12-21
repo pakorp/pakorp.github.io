@@ -10,9 +10,6 @@
     <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
       <!-- Left: Name & title -->
       <div class="flex-1">
-        <div class="inline-block px-4 py-1 bg-white/20 rounded-full text-sm font-medium mb-4">
-          &gt;
-        </div>
         <svelte:element this={nameTag} class="text-5xl sm:text-6xl font-bold tracking-tight mb-3 drop-shadow-md">{personalInfo.basic.name}</svelte:element>
         <p class="text-2xl sm:text-3xl text-blue-100 font-light mb-2">{personalInfo.basic.title}</p>
         <p class="text-lg text-blue-200">{personalInfo.basic.subtitle}</p>

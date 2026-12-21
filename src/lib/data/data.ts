@@ -1,4 +1,56 @@
-export const personalInfo = {
+import type { ThemeColor } from '$lib/theme';
+
+// Shape of the CV data, so a typo or missing field fails `npm run check` instead of rendering blank.
+export interface Skill { name: string; color: string }
+export interface Banner {
+    badge: { icon: string; text: string };
+    title: string;
+    subtitle: string;
+    description: string;
+    image: { src: string; alt: string; width: number; height: number };
+    tags: string[];
+    liveStatus?: {
+        heading: string;
+        badgeBase: string;
+        apps: string[];
+        dashboard: { url: string; text: string };
+    };
+    theme: {
+        gradient: string;
+        borderColor: string;
+        badgeBackground: string;
+        badgeTextColor: string;
+        tagBackground: string;
+        textColors: { title: string; subtitle: string; description: string; clickHint?: string };
+    };
+}
+/** Card colours as Tailwind palette names (e.g. "blue-600"), resolved by $lib/theme. */
+export interface CardTheme {
+    gradientFrom: ThemeColor;
+    gradientVia: ThemeColor;
+    gradientTo: ThemeColor;
+    borderColor: ThemeColor;
+    badgeTextColor: ThemeColor;
+    textPrimaryColor: ThemeColor;
+    textSecondaryColor: ThemeColor;
+    accentColor: ThemeColor;
+}
+export interface PersonalInfo {
+    basic: { name: string; title: string; subtitle: string; email: string; location: string; github: string; linkedin: string };
+    homelabProject: Banner;
+    koodAchievement: Banner;
+    summary: string;
+    coreCompetencies: { icon: string; title: string; skills: Skill[] }[];
+    experience: { title: string; company: string; logo?: string; location: string; period: string; achievements: string[] }[];
+    technicalSkills: Record<string, { bgColor: string; borderColor: string; skills: Skill[] }>;
+    education: { institution: string; background?: string; degree: string; location: string; period: string; distinction?: string; details: string[] }[];
+    languages: { lang: string; level: string; flag: string }[];
+    certifications: string[];
+    certificationsPage: { name: string; issuer: string; date: string; description: string; imageUrl: string; pdfUrl: string; tags: string[]; theme: CardTheme }[];
+    projectsPage: { name: string; description: string; imageUrl: string; liveUrl?: string; githubUrl?: string; tags: string[]; theme: CardTheme }[];
+}
+
+export const personalInfo: PersonalInfo = {
     basic: {
         name: "Paul Korp",
         title: "DevOps Enthusiast",
@@ -19,7 +71,9 @@ export const personalInfo = {
         description: "Built a production-grade homelab to develop enterprise DevOps skills. Designed and deployed a high-availability K3s cluster across 3 Proxmox nodes, BGP peering with WAN point for ingress routes. Implemented GitOps-centric workflows with IaC: orchestration, automated provisioning, and ArgoCD with Helm charts as cluster building blocks. Achieved automated, version-controlled infrastructure that demonstrates an understanding of scalable cloud-native architectures.",
         image: {
             src: "/img/homelab-diagram.webp",
-            alt: "Homelab Architecture"
+            alt: "Homelab network architecture diagram",
+            width: 3000,
+            height: 1795
         },
         tags: [
             "OPNSense",
@@ -61,10 +115,12 @@ export const personalInfo = {
         },
         title: "🏆 Graduated #1 at kood/Jõhvi",
         subtitle: "Batch 4 - Full-Stack Developer with DevOps Specialization",
-        description: "Invested thousands of hours to rank #1 among 90+ developers during intensive 18-month training, completing most bonus tasks. Engineered a full-stack web forum with JWT and 0Auth, real-time AJAX updates. Developed a Canvas-free multiplayer game engine, implementing optimizations for a smooth experience. Migrated a k8s cluster to GCP, deploying and setting up a prod and test environment.",
+        description: "Invested thousands of hours to rank #1 among 90+ developers during intensive 18-month training, completing most bonus tasks. Engineered a full-stack web forum with JWT and OAuth, real-time AJAX updates. Developed a Canvas-free multiplayer game engine, implementing optimizations for a smooth experience. Migrated a k8s cluster to GCP, deploying and setting up a prod and test environment.",
         image: {
             src: "/img/koodJresults.png",
-            alt: "kood/Jõhvi Results"
+            alt: "kood/Jõhvi Batch 4 results",
+            width: 408,
+            height: 306
         },
         tags: [
             "Go",
@@ -138,6 +194,7 @@ export const personalInfo = {
         {
             title: "IT Services Change & Release Specialist (Digital Services)",
             company: "CARIAD Estonia AS",
+            logo: "/img/firms/cariad.webp",
             location: "Estonia",
             period: "January 2026 - Present",
             achievements: [
@@ -152,6 +209,7 @@ export const personalInfo = {
         {
             title: "Quality Technician",
             company: "Stoneridge Electronics",
+            logo: "/img/firms/stoneridge.png",
             location: "Estonia",
             period: "April 2025 - December 2025",
             achievements: [
@@ -161,12 +219,13 @@ export const personalInfo = {
                 "Documented rework cases, analyzing failure modes and root causes with FMEA methodology",
                 "Collected, analyzed and shared QA metrics (FAN charts, MIS reports) for continuous improvement",
                 "Performed corrective actions to restore products to functional specifications",
-                "Supported 8D corrective action development and ERP database management (J1 Edwards Oracle)"
+                "Supported 8D corrective action development and ERP database management (JD Edwards, Oracle)"
             ]
         },
         {
             title: "Electronic Device Assembler",
             company: "Stoneridge Electronics",
+            logo: "/img/firms/stoneridge.png",
             location: "Estonia",
             period: "February 2025 - May 2025",
             achievements: [
@@ -178,6 +237,7 @@ export const personalInfo = {
         {
             title: "Logistics Specialist",
             company: "Coop Eesti",
+            logo: "/img/firms/coop.png",
             location: "Estonia",
             period: "May 2024 - February 2025",
             achievements: [
@@ -188,6 +248,7 @@ export const personalInfo = {
         {
             title: "Technician - Drink Canning Specialist",
             company: "CANNERY OÜ",
+            logo: "/img/firms/cannery.webp",
             location: "Estonia",
             period: "May 2023 - January 2024",
             achievements: [
@@ -213,7 +274,7 @@ export const personalInfo = {
         },
         "CI/CD & Version Control": {
             bgColor: "bg-gradient-to-r from-amber-200 to-yellow-400",
-            borderColor: "bg-gradient-to-r from-slate-300 to-slate-500",
+            borderColor: "border-amber-300/30",
             skills: [
                 { name: "GitHub", color: "bg-gray-800 text-white" },
                 { name: "GitHub Actions", color: "bg-blue-600 text-white" },
@@ -221,7 +282,6 @@ export const personalInfo = {
             ]
         },
         "Operating Systems": {
-            bgStyle: "background: linear-gradient(to right, rgba(163, 230, 53, 0.2), rgba(132, 204, 22, 0.3))",
             bgColor: "bg-gradient-to-r from-blue-200 to-cyan-200",
             borderColor: "border-lime-300/30",
             skills: [
@@ -254,6 +314,7 @@ export const personalInfo = {
     education: [
         {
             institution: "kood/Jõhvi",
+            background: "/img/education/bugnotafeature.jpeg",
             degree: "Full-Stack Web Developer /w DevOps Specialization",
             location: "Estonia",
             period: "2024 - 2025",
@@ -265,6 +326,7 @@ export const personalInfo = {
         },
         {
             institution: "Tallinn University of Technology (TalTech)",
+            background: "/img/education/taltech.png",
             degree: "IT-Systems Development",
             location: "Estonia",
             period: "2018",
@@ -352,7 +414,7 @@ export const personalInfo = {
             description: "Full-stack style training featuring Go/JavaScript, Node.js, React, and modern web technologies",
             imageUrl: "/img/certs/Paul Martin Korp Batch 4 Graduation Diploma.webp",
             pdfUrl: "/img/certs/Paul Martin Korp Batch 4 Graduation Diploma.pdf",
-            tags: [">"],
+            tags: ["Go", "JavaScript", "Node.js", "React"],
             theme: {
                 gradientFrom: "amber-500",
                 gradientVia: "yellow-500",
@@ -373,9 +435,7 @@ export const personalInfo = {
             imageUrl: "/img/homelab-diagram.webp",
             // status.vilde.dev is behind Authentik (private); the public view is the Grafana dashboard.
             liveUrl: "https://metrics.vilde.dev/",
-            //liveUrl: "https://status.vilde.dev", 
-            githubUrl: "null",
-            //githubUrl: "https://github.com/pakorp/vilde-homelab",
+            // githubUrl: "https://github.com/pakorp/vilde-homelab" (private for now)
             tags: ["Kubernetes", "Terraform", "Ansible", "Proxmox", "OPNSense"],
             theme: {
                 gradientFrom: "cyan-600",

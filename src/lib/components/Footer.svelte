@@ -1,5 +1,7 @@
 <script lang="ts">
   import { personalInfo } from '$lib/data/data';
+  // Set when the page is prerendered, i.e. the year of the last build.
+  const year = new Date().getFullYear();
 </script>
 <footer class="relative bg-gradient-to-r from-amber-200 to-yellow-500 text-gray-900 py-12 mt-20 overflow-hidden">
     <!-- Decorative elements -->
@@ -13,7 +15,7 @@
         </div>
         
         <div class="border-t border-gray-800/20 pt-6">
-            <p class="text-sm text-gray-800 mb-2">© 2025 {personalInfo.basic.name} • All Rights Reserved</p>
+            <p class="text-sm text-gray-800 mb-2">© {year} {personalInfo.basic.name} • All Rights Reserved</p>
             <p class="text-xs text-gray-700">Built with SvelteKit & Tailwind CSS</p>
         </div>
     </div>
