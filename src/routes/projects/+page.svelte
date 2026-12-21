@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { personalInfo } from '$lib/data/data';
-	import Seo from '$lib/components/Seo.svelte';
-	import ProjectsList from '$lib/components/ProjectsList.svelte';
+	import { personalInfo } from '#lib/data/data.ts';
+	import Seo from '#lib/components/Seo.svelte';
+	import ProjectsList from '#lib/components/ProjectsList.svelte';
 </script>
 
 <Seo

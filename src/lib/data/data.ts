@@ -1,4 +1,4 @@
-import type { ThemeColor } from '$lib/theme';
+import type { ThemeColor } from '#lib/theme.ts';
 
 // Shape of the CV data, so a typo or missing field fails `npm run check` instead of rendering blank.
 export interface Skill {

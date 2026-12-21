@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { personalInfo } from '$lib/data/data';
+	import { personalInfo } from '#lib/data/data.ts';
 	const homelab = personalInfo.homelabProject;
 	const live = homelab.liveStatus;
 	import { onMount } from 'svelte';

@@ -1,10 +1,10 @@
 <script lang="ts">
 	import '../app.css';
-	import favicon from '$lib/assets/favicon.svg';
+	import favicon from '#lib/assets/favicon.svg';
 	import { page } from '$app/state';
-	import Header from '$lib/components/Header.svelte';
-	import Footer from '$lib/components/Footer.svelte';
-	import { personalInfo } from '$lib/data/data';
+	import Header from '#lib/components/Header.svelte';
+	import Footer from '#lib/components/Footer.svelte';
+	import { personalInfo } from '#lib/data/data.ts';
 
 	let { children } = $props();
 	// The same build is served on vilde.dev and GitHub Pages; vilde.dev is the canonical copy.

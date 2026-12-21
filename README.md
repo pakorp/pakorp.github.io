@@ -12,6 +12,8 @@ Responsive portfolio and CV built with SvelteKit and Tailwind CSS, showcasing my
 
 ## Development
 
+Needs Node 22.17+ (SvelteKit 3); CI and the image use Node 24.
+
 ```sh
 npm ci
 npm run dev        # dev server

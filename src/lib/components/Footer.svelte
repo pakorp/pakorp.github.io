@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { personalInfo } from '$lib/data/data';
+	import { personalInfo } from '#lib/data/data.ts';
 	// Set when the page is prerendered, i.e. the year of the last build.
 	const year = new Date().getFullYear();
 </script>

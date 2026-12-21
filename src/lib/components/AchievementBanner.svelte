@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { personalInfo } from '$lib/data/data';
+	import { personalInfo } from '#lib/data/data.ts';
 	const achievement = personalInfo.koodAchievement;
 </script>
 
