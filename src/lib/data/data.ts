@@ -18,7 +18,7 @@ export const personalInfo = {
         subtitle: "OPNSense Router + Proxmox K3s Cluster",
         description: "Built a production-grade homelab to develop enterprise DevOps skills. Designed and deployed a high-availability K3s cluster across 3 Proxmox nodes, BGP peering with WAN point for ingress routes. Implemented GitOps-centric workflows with IaC: orchestration, automated provisioning, and ArgoCD with Helm charts as cluster building blocks. Achieved automated, version-controlled infrastructure that demonstrates an understanding of scalable cloud-native architectures.",
         image: {
-            src: "/img/homelab-diagram.png",
+            src: "/img/homelab-diagram.webp",
             alt: "Homelab Architecture"
         },
         tags: [
@@ -370,7 +370,7 @@ export const personalInfo = {
         {
             name: "Homelab Infrastructure (WIP)",
             description: "Enterprise-grade homelab featuring OPNSense router and K3s cluster on Proxmox VE9 across 3 nodes. Implements GitOps principles, orchestration and provisioning. Cluster uses Helm charts and ArgoCD as a foundation.",
-            imageUrl: "/img/homelab-diagram.png",
+            imageUrl: "/img/homelab-diagram.webp",
             // status.vilde.dev is behind Authentik (private); the public view is the Grafana dashboard.
             liveUrl: "https://metrics.vilde.dev/",
             //liveUrl: "https://status.vilde.dev", 
