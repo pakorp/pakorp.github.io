@@ -20,7 +20,7 @@ export const personalInfo = {
         subtitle: "OPNSense Router + Proxmox K3s Cluster",
         description: "Built a production-grade homelab to develop enterprise DevOps skills. Designed and deployed a high-availability K3s cluster across 3 Proxmox nodes, BGP peering with WAN point for ingress routes. Implemented GitOps-centric workflows with IaC: orchestration, automated provisioning, and ArgoCD with Helm charts as cluster building blocks. Achieved automated, version-controlled infrastructure that demonstrates an understanding of scalable cloud-native architectures.",
         image: {
-            src: "/homelab-diagram.png",
+            src: "/img/homelab-diagram.png",
             alt: "Homelab Architecture"
         },
         tags: [
@@ -65,7 +65,7 @@ export const personalInfo = {
         subtitle: "Batch 4 - Full-Stack Developer with DevOps Specialization",
         description: "Invested thousands of hours to rank #1 among 90+ developers during intensive 18-month training, completing most bonus tasks. Engineered a full-stack web forum with JWT and 0Auth, real-time AJAX updates. Developed a Canvas-free multiplayer game engine, implementing optimizations for a smooth experience. Migrated a k8s cluster to GCP, deploying and setting up a prod and test environment.",
         image: {
-            src: "/koodJresults.png",
+            src: "/img/koodJresults.png",
             alt: "kood/Jõhvi Results"
         },
         tags: [
@@ -294,8 +294,8 @@ export const personalInfo = {
             issuer: "kood/Jõhvi",
             date: "2024",
             description: "Comprehensive Web Development course for Golang",
-            imageUrl: "/certs/Go Module Certificate.webp",
-            pdfUrl: "/certs/Go Module Certificate.pdf",
+            imageUrl: "/img/certs/Go Module Certificate.webp",
+            pdfUrl: "/img/certs/Go Module Certificate.pdf",
             tags: ["Golang", "Go templates", "Docker", "PostgreSQL"],
             // Theme customization
             theme: {
@@ -314,8 +314,8 @@ export const personalInfo = {
             issuer: "kood/Jõhvi",
             date: "2025",
             description: "Advanced DevOps practices including ArgoCD, Helm charts, IaC - provisioning and orchestration and GitOps-centric workflows",
-            imageUrl: "/certs/DevOps Module Certificate.webp",
-            pdfUrl: "/certs/DevOps Module Certificate.pdf",
+            imageUrl: "/img/certs/DevOps Module Certificate.webp",
+            pdfUrl: "/img/certs/DevOps Module Certificate.pdf",
             tags: ["Kubernetes", "Terraform", "Ansible", "GitOps"],
             theme: {
                 gradientFrom: "cyan-600",
@@ -333,8 +333,8 @@ export const personalInfo = {
             issuer: "kood/Jõhvi",
             date: "2025",
             description: "Full-Stack Web Developer Training",
-            imageUrl: "/certs/JavaScript Module Certificate.webp",
-            pdfUrl: "/certs/JavaScript Module Certificate.pdf",
+            imageUrl: "/img/certs/JavaScript Module Certificate.webp",
+            pdfUrl: "/img/certs/JavaScript Module Certificate.pdf",
             tags: ["JavaScript&Node.js", "React", "WebSocketIO"],
             theme: {
                 gradientFrom: "yellow-500",
@@ -352,8 +352,8 @@ export const personalInfo = {
             issuer: "kood/Jõhvi",
             date: "2025",
             description: "Full-stack style training featuring Go/JavaScript, Node.js, React, and modern web technologies",
-            imageUrl: "/certs/Paul Martin Korp Batch 4 Graduation Diploma.webp",
-            pdfUrl: "/certs/Paul Martin Korp Batch 4 Graduation Diploma.pdf",
+            imageUrl: "/img/certs/Paul Martin Korp Batch 4 Graduation Diploma.webp",
+            pdfUrl: "/img/certs/Paul Martin Korp Batch 4 Graduation Diploma.pdf",
             tags: [">"],
             theme: {
                 gradientFrom: "amber-500",
@@ -372,7 +372,7 @@ export const personalInfo = {
         {
             name: "Homelab Infrastructure (WIP)",
             description: "Enterprise-grade homelab featuring OPNSense router and K3s cluster on Proxmox VE9 across 3 nodes. Implements GitOps principles, orchestration and provisioning. Cluster uses Helm charts and ArgoCD as a foundation.",
-            imageUrl: "/projects/homelab-diagram.png",
+            imageUrl: "/img/homelab-diagram.png",
             // status.vilde.dev is behind Authentik (private); the public view is the Grafana dashboard.
             liveUrl: "https://metrics.vilde.dev/",
             //liveUrl: "https://status.vilde.dev", 
@@ -393,7 +393,7 @@ export const personalInfo = {
         {
             name: "Portfolio Website",
             description: "Responsive portfolio. Features dynamic routing, component-based architecture, and optimized performance with static site generation.",
-            imageUrl: "/projects/favicon.svg",
+            imageUrl: "/img/portfolio.svg",
             liveUrl: "https://pakorp.github.io",
             githubUrl: "https://github.com/pakorp/pakorp.github.io",
             tags: ["SvelteKit", "TypeScript", "TailwindCSS", "Responsive Design"],

@@ -2,15 +2,38 @@
 	import '../app.css';
 	import favicon from '$lib/assets/favicon.svg';
 	import { page } from '$app/state';
-	export const prerender = true;
+	import Header from '$lib/components/Header.svelte';
+	import Footer from '$lib/components/Footer.svelte';
+	import { personalInfo } from '$lib/data/data';
+
 	let { children } = $props();
+	// The same build is served on vilde.dev and GitHub Pages; vilde.dev is the canonical copy.
+	const canonical = $derived(`https://vilde.dev${page.url.pathname}`);
 </script>
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
-	<!-- The same build is served on vilde.dev and GitHub Pages; vilde.dev is the canonical copy. -->
-	<link rel="canonical" href={`https://vilde.dev${page.url.pathname}`} />
-	
+	<link rel="canonical" href={canonical} />
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content={personalInfo.basic.name} />
+	<meta property="og:url" content={canonical} />
+	<meta name="theme-color" content="#0f172a" />
 </svelte:head>
 
-{@render children?.()}
+<div class="min-h-screen bg-gradient-to-br from-slate-900 via-zinc-900 to-slate-900">
+	<!-- Dotted background pattern -->
+	<div class="pointer-events-none fixed inset-0 opacity-10">
+		<div
+			class="absolute inset-0"
+			style="background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0); background-size: 40px 40px;"
+		></div>
+	</div>
+
+	<div class="relative">
+		<Header />
+		<main class="mx-auto max-w-6xl px-6 py-12 sm:py-16">
+			{@render children?.()}
+		</main>
+		<Footer />
+	</div>
+</div>

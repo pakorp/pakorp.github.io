@@ -14,7 +14,7 @@
           {#if index === 0}
             <div class="absolute inset-0 z-0">
               <img 
-                src="/firms/cariad.webp" 
+                src="/img/firms/cariad.webp" 
                 alt="CARIAD Estonia AS background" 
                 class="w-full h-full object-contain"
               />
@@ -25,7 +25,7 @@
           {#if index === personalInfo.experience.length - 4}
             <div class="absolute inset-0 z-0">
               <img 
-                src="/firms/stoneridge.png" 
+                src="/img/firms/stoneridge.png" 
                 alt="Stoneridge Electronics AS background" 
                 class="w-full h-full object-contain"
               />
@@ -36,7 +36,7 @@
           {#if index === personalInfo.experience.length - 2}
             <div class="absolute inset-0 z-0">
               <img 
-                src="/firms//coop.png" 
+                src="/img/firms/coop.png" 
                 alt="COOP AS background" 
                 class="w-full h-full object-contain"
               />
@@ -47,7 +47,7 @@
           {#if index === personalInfo.experience.length - 1}
             <div class="absolute inset-0 z-0">
               <img 
-                src="/firms/cannery.webp" 
+                src="/img/firms/cannery.webp" 
                 alt="CANNERY OÜ background" 
                 class="w-full h-full object-contain"
               />

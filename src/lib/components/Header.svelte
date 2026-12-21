@@ -1,5 +1,8 @@
 <script lang="ts">
-import { personalInfo } from '$lib/data/data';
+	import { personalInfo } from '$lib/data/data';
+	import { page } from '$app/state';
+	// The name is the page heading only on the home page; subpages have their own <h1>.
+	const nameTag = $derived(page.url.pathname === '/' ? 'h1' : 'p');
 </script>
 <header class="bg-gradient-to-r from-cyan-500 to-blue-500 text-white shadow-2xl border-b-4 border-indigo-400">
   <div class="max-w-7xl mx-auto px-6 py-16 sm:py-20">
@@ -10,7 +13,7 @@ import { personalInfo } from '$lib/data/data';
         <div class="inline-block px-4 py-1 bg-white/20 rounded-full text-sm font-medium mb-4">
           &gt;
         </div>
-        <h1 class="text-5xl sm:text-6xl font-bold tracking-tight mb-3 drop-shadow-md">{personalInfo.basic.name}</h1>
+        <svelte:element this={nameTag} class="text-5xl sm:text-6xl font-bold tracking-tight mb-3 drop-shadow-md">{personalInfo.basic.name}</svelte:element>
         <p class="text-2xl sm:text-3xl text-blue-100 font-light mb-2">{personalInfo.basic.title}</p>
         <p class="text-lg text-blue-200">{personalInfo.basic.subtitle}</p>
       </div>
