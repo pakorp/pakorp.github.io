@@ -34,7 +34,8 @@ export default defineConfig({
 					'style-src': ['self', 'unsafe-inline'],
 					'img-src': ['self', 'data:', 'https://badges.vilde.dev'],
 					'font-src': ['self'],
-					'connect-src': ['self'],
+					// badges.vilde.dev sends access-control-allow-origin: *, so the page may read the badges
+					'connect-src': ['self', 'https://badges.vilde.dev'],
 					'object-src': ['none'],
 					'base-uri': ['self'],
 					'form-action': ['self']
