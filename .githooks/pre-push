@@ -1,5 +1,5 @@
 #!/bin/sh
 # Run the same checks as CI's verify job before anything leaves this machine.
 # Skip once with: git push --no-verify
-echo "pre-push: npm run verify (type check, lint, unit and e2e tests)"
+echo "pre-push: npm run verify (type check, lint, unit, e2e and Lighthouse)"
 exec npm run verify

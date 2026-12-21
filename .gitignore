@@ -21,3 +21,4 @@ vite.config.ts.timestamp-*
 
 # Logs
 npm-debug.log*
+lighthouse-reports

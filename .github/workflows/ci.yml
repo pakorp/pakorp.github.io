@@ -45,6 +45,21 @@ jobs:
       - name: Build and end-to-end tests
         run: npm run test:e2e
 
+      # Needs the build/ the e2e step just made. Fails if a page drops below its Lighthouse floors
+      # (scripts/lighthouse.mjs); the HTML reports are kept either way.
+      - name: Lighthouse
+        run: npm run lighthouse
+        env:
+          LH_REPORT_DIR: lighthouse-reports
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: lighthouse-reports
+          path: lighthouse-reports/
+          if-no-files-found: ignore
+          retention-days: 7
+
       - uses: actions/upload-artifact@v7
         with:
           name: site
