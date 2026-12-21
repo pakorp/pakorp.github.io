@@ -87,10 +87,13 @@ export interface PersonalInfo {
 	certificationsPage: {
 		name: string;
 		issuer: string;
+		/** The year; the certificates page filters on it. */
 		date: string;
 		description: string;
 		imageUrl: string;
 		pdfUrl: string;
+		/** Broad subjects for the certificates page filter, unlike the detailed `tags` on the card. */
+		topics: string[];
 		tags: string[];
 		tone: Tone;
 	}[];
@@ -394,6 +397,7 @@ export const personalInfo: PersonalInfo = {
 			description: 'Comprehensive Web Development course for Golang',
 			imageUrl: '/certs/go-module-certificate.webp',
 			pdfUrl: '/certs/go-module-certificate.pdf',
+			topics: ['Go'],
 			tags: ['Golang', 'Go templates', 'Docker', 'PostgreSQL'],
 			tone: 'blue'
 		},
@@ -405,6 +409,7 @@ export const personalInfo: PersonalInfo = {
 				'Advanced DevOps practices including ArgoCD, Helm charts, IaC - provisioning and orchestration and GitOps-centric workflows',
 			imageUrl: '/certs/devops-module-certificate.webp',
 			pdfUrl: '/certs/devops-module-certificate.pdf',
+			topics: ['DevOps'],
 			tags: ['Kubernetes', 'Terraform', 'Ansible', 'GitOps'],
 			tone: 'teal'
 		},
@@ -415,6 +420,7 @@ export const personalInfo: PersonalInfo = {
 			description: 'Full-Stack Web Developer Training',
 			imageUrl: '/certs/javascript-module-certificate.webp',
 			pdfUrl: '/certs/javascript-module-certificate.pdf',
+			topics: ['JavaScript'],
 			tags: ['JavaScript&Node.js', 'React', 'WebSocketIO'],
 			tone: 'sunset'
 		},
@@ -426,6 +432,7 @@ export const personalInfo: PersonalInfo = {
 				'Full-stack style training featuring Go/JavaScript, Node.js, React, and modern web technologies',
 			imageUrl: '/certs/batch-4-graduation-diploma.webp',
 			pdfUrl: '/certs/batch-4-graduation-diploma.pdf',
+			topics: ['Go', 'JavaScript'],
 			tags: ['Go', 'JavaScript', 'Node.js', 'React'],
 			tone: 'amber'
 		}

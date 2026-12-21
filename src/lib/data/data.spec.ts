@@ -27,3 +27,11 @@ describe('personalInfo asset paths', () => {
 		expect(existsSync(join(process.cwd(), 'static', path))).toBe(true);
 	});
 });
+
+// The certificates page keys its cards by PDF path, so two certificates can't share one.
+describe('certificationsPage', () => {
+	it('has a unique PDF path per certificate', () => {
+		const pdfs = certificationsPage.map((c) => c.pdfUrl);
+		expect(new Set(pdfs).size).toBe(pdfs.length);
+	});
+});
