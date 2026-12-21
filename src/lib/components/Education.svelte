@@ -6,7 +6,7 @@
 <section class="lg:col-span-2">
 	<SectionHeading index="04" title="Education" />
 	<div class="space-y-4">
-		{#each personalInfo.education as edu (edu.institution)}
+		{#each personalInfo.education as edu (edu.degree)}
 			<article class="rounded-xl border border-white/10 bg-zinc-900/40 p-5">
 				<div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
 					<h3 class="font-medium text-zinc-100">{edu.degree}</h3>
