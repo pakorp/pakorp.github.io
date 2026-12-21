@@ -63,7 +63,11 @@ export interface PersonalInfo {
 	projectsPage: {
 		name: string;
 		description: string;
-		imageUrl: string;
+		/** Preview image; projects without one (e.g. internal tools) list `features` instead. */
+		imageUrl?: string;
+		features?: string[];
+		/** Shown instead of links for work that can't be linked publicly, e.g. "Internal · CARIAD". */
+		context?: string;
 		liveUrl?: string;
 		githubUrl?: string;
 		tags: string[];
@@ -130,6 +134,7 @@ export const personalInfo: PersonalInfo = {
 		'Versatile and motivated, with years of experience. Passionate about building reliable, scalable systems. Always pushing myself further.',
 
 	highlights: [
+		{ value: '1000s', label: 'of stakeholders in the release programme I help govern' },
 		{ value: '#1', label: 'of 90+ developers in kood/Jõhvi Batch 4' },
 		{ value: '3 nodes', label: 'HA K3s cluster on Proxmox, run with GitOps' },
 		{ value: '~€250k', label: 'in losses prevented through root cause analysis' }
@@ -185,6 +190,7 @@ export const personalInfo: PersonalInfo = {
 			period: 'January 2026 - Present',
 			achievements: [
 				'Coordinate change management activities for enterprise automotive infrastructure releases serving thousands of stakeholders',
+				'Build and maintain the team’s own Change & Release Toolkit: a Jira- and Confluence-based web app with AI-assisted ticket review, information monitoring and deployment planning',
 				'Moderate Change Advisory Board meetings and change review boards, ensuring cross-functional alignment',
 				'Review and assure quality of change tickets for completeness, compliance, and implementation readiness',
 				'Support major release execution across environments, validating governance and process standards',
@@ -351,6 +357,21 @@ export const personalInfo: PersonalInfo = {
 	],
 
 	projectsPage: [
+		{
+			name: 'Change & Release Toolkit',
+			context: 'Internal tool · CARIAD',
+			description:
+				"A web app I'm building for my Change & Release team in the Volkswagen Group ecosystem. It sits on top of Jira and Confluence and replaces several older scripts with one app and one login. It uses AI, among other things, to help with daily work: reviewing change tickets, monitoring information and planning deployments.",
+			features: [
+				'AI-assisted review of change tickets for completeness and readiness',
+				'Information monitoring across Jira and Confluence',
+				'A Jira dashboard that follows each change from evaluation to review',
+				'A change calendar with release freezes, checked during ticket validation',
+				'A ticket creator that turns upstream change notices into Jira tickets',
+				'Generated Confluence reports and the weekly digest'
+			],
+			tags: ['Next.js', 'TypeScript', 'Jira & Confluence APIs', 'AI', 'Change management']
+		},
 		{
 			name: 'Homelab Infrastructure (WIP)',
 			description:

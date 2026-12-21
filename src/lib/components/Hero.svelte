@@ -60,7 +60,7 @@
 	</div>
 
 	<dl
-		class="mt-14 grid gap-px overflow-hidden rounded-xl bg-white/10 ring-1 ring-white/10 sm:grid-cols-3"
+		class="mt-14 grid gap-px overflow-hidden rounded-xl bg-white/10 ring-1 ring-white/10 sm:grid-cols-2 lg:grid-cols-4"
 	>
 		{#each personalInfo.highlights as h (h.label)}
 			<!-- Label after the value visually, but first for screen readers (dt before dd). -->
