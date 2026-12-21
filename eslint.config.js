@@ -37,5 +37,14 @@ export default defineConfig(
 				svelteConfig
 			}
 		}
+	},
+	{
+		// These cards only link to external sites and files under static/, never to routes.
+		files: [
+			'src/lib/components/CertificationsList.svelte',
+			'src/lib/components/HomelabProject.svelte',
+			'src/lib/components/ProjectsList.svelte'
+		],
+		rules: { 'svelte/no-navigation-without-resolve': ['error', { ignoreLinks: true }] }
 	}
 );

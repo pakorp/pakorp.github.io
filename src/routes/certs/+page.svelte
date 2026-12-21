@@ -6,7 +6,8 @@
 
 <Seo
 	title="Certifications | {personalInfo.basic.name}"
-	description="Certificates and diplomas of {personalInfo.basic.name}: kood/Jõhvi Go, JavaScript and DevOps modules."
+	description="Certificates and diplomas of {personalInfo.basic
+		.name}: kood/Jõhvi Go, JavaScript and DevOps modules."
 />
 
 <div class="mb-12">

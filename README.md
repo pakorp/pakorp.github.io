@@ -1,21 +1,33 @@
 # Paul Korp - Portfolio & CV
 
-Modern, responsive portfolio website built with SvelteKit and TailwindCSS. Features my experience as a DevOps Enthusiast & Full-Stack Developer, showcasing projects, certifications, and technical skills.
+Responsive portfolio and CV built with SvelteKit and Tailwind CSS, showcasing my experience as a DevOps enthusiast and full-stack developer, my homelab, projects and certifications.
 
-**Live Site:** [pakorp.github.io](https://pakorp.github.io)
+**Live site:** [vilde.dev](https://vilde.dev) (canonical, served from my homelab cluster) · mirror at [pakorp.github.io](https://pakorp.github.io)
 
-## Tech Stack
-- SvelteKit
-- TypeScript
-- TailwindCSS
-- Static Site Generation
+## Tech stack
 
-## Features
-- 📱 Fully responsive design
-- 🎨 Component-based architecture
-- ⚡ Optimized performance
-- 📊 Dynamic content rendering from data files
+- SvelteKit (Svelte 5) with `adapter-static`; every page is prerendered
+- TypeScript, Tailwind CSS
+- Content lives in one typed data file: `src/lib/data/data.ts`
+
+## Development
+
+```sh
+npm ci
+npm run dev        # dev server
+npm run check      # svelte-check
+npm run lint       # prettier + eslint
+npm run test:unit  # vitest (browser tests need: npx playwright install chromium)
+npm run build      # static site in build/
+```
+
+## Deployment
+
+Every push to `dev` runs two workflows:
+
+- `deploy.yml` checks, tests and builds, then publishes `build/` to the `main` branch for GitHub Pages.
+- `image.yml` builds an unprivileged nginx image (`Dockerfile`, `deploy/`) and pushes it to GHCR. ArgoCD in the homelab cluster rolls it out to vilde.dev.
 
 ---
 
-*Top graduate of kood/Jõhvi Batch 4 | DevOps Enthusiast | Based in Tallinn, Estonia*
+_Top graduate of kood/Jõhvi Batch 4 | DevOps Enthusiast | Based in Tallinn, Estonia_

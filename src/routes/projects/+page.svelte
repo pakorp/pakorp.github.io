@@ -6,7 +6,8 @@
 
 <Seo
 	title="Projects | {personalInfo.basic.name}"
-	description="Projects by {personalInfo.basic.name}: a GitOps-managed K3s homelab, this portfolio and more."
+	description="Projects by {personalInfo.basic
+		.name}: a GitOps-managed K3s homelab, this portfolio and more."
 />
 
 <div class="mb-12">
