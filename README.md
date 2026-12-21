@@ -21,7 +21,10 @@ npm run check      # svelte-check
 npm run lint       # prettier + eslint
 npm run test:unit  # vitest (browser tests need: npx playwright install chromium)
 npm run build      # static site in build/
+npm run verify     # everything CI's verify job runs
 ```
+
+`npm ci` (via `prepare`) points git at `.githooks/`, so `git push` runs `npm run verify` first, the same checks as CI. Skip it once with `git push --no-verify`.
 
 ## Deployment
 
