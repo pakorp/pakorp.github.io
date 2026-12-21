@@ -4,11 +4,9 @@ export const personalInfo = {
         title: "DevOps Enthusiast",
         subtitle: "GitOps-oriented Full-Stack Web Developer",
         email: "paul.m.korp@gmail.com",
-        phone: "+372 53264707",
         location: "Tallinn, Estonia",
         github: "github.com/pakorp",
-        linkedin: "linkedin.com/in/paul-korp-6b5709167/",
-        dob: "15 March 1999"
+        linkedin: "linkedin.com/in/paul-korp-6b5709167/"
     },
 
     homelabProject: {
