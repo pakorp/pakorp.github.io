@@ -2,8 +2,16 @@
   import { personalInfo } from '$lib/data/data';
   const homelab = personalInfo.homelabProject;
   const live = homelab.liveStatus;
-  // A badge that can't load (cluster down or unreachable) is hidden rather than shown broken.
+  import { onMount } from 'svelte';
+  // Badges are shown only once they have loaded, and the whole block (heading included) only
+  // when at least one has: a badge that can't load (cluster down, or a browser blocking it,
+  // e.g. Chrome's Local Network Access at home) never shows as broken, empty or alt text.
+  // They are created after hydration so no load event is missed on the prerendered page.
+  let mounted = $state(false);
+  let loaded: Record<string, boolean> = $state({});
   let failed: Record<string, boolean> = $state({});
+  const anyLoaded = $derived(Object.values(loaded).some(Boolean));
+  onMount(() => (mounted = true));
 </script>
 
 <section class="mb-16">
@@ -34,22 +42,25 @@
 
         {#if live}
           <div class="mt-6">
+            <div class:hidden={!anyLoaded}>
             <p class="text-xs font-bold uppercase tracking-wide {homelab.theme.textColors.clickHint} mb-2">{live.heading}</p>
             <div class="flex flex-wrap gap-2">
               {#each live.apps as app (app)}
-                {#if !failed[app]}
+                {#if mounted && !failed[app]}
                   <img
                     src="{live.badgeBase}?name={encodeURIComponent(app)}&showAppName=true"
                     alt="{app}: ArgoCD sync and health status"
                     width="131"
                     height="40"
-                    loading="lazy"
                     referrerpolicy="no-referrer"
                     class="h-10 w-auto"
+                    class:hidden={!loaded[app]}
+                    onload={() => (loaded[app] = true)}
                     onerror={() => (failed[app] = true)}
                   />
                 {/if}
               {/each}
+            </div>
             </div>
             <a
               href={live.dashboard.url}
