@@ -21,6 +21,7 @@ npm run check      # svelte-check
 npm run lint       # prettier + eslint
 npm run test:unit  # vitest (browser tests need: npx playwright install chromium)
 npm run build      # static site in build/
+npm run lighthouse # Lighthouse scores of the built site (run `npm run build` first); fails below the floors in scripts/lighthouse.mjs
 npm run verify     # everything CI's verify job runs
 ```
 
@@ -28,7 +29,7 @@ npm run verify     # everything CI's verify job runs
 
 ## Deployment
 
-Every push to `main` runs `.github/workflows/ci.yml`: a `verify` job (type check, lint, unit and e2e tests, build), then, only if it passes:
+Every push to `main` runs `.github/workflows/ci.yml`: a `verify` job (type check, lint, unit tests, e2e tests including axe accessibility checks, Lighthouse score floors, build), then, only if it passes:
 
 - `pages` deploys that `build/` to GitHub Pages with GitHub's Pages actions (repo setting: Pages source = GitHub Actions). No branch holds build output.
 - `image` copies that same verified `build/` into an unprivileged nginx image (`Dockerfile`, `deploy/`) and pushes it to GHCR. ArgoCD in the homelab cluster rolls it out to vilde.dev within about an hour. To build the image locally, run `npm run build` first.
