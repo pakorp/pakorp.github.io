@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { personalInfo } from '#lib/data/data.ts';
 	import Seo from '#lib/components/Seo.svelte';
-	import AboutSection from '#lib/components/AboutSection.svelte';
+	import Hero from '#lib/components/Hero.svelte';
 	import AchievementBanner from '#lib/components/AchievementBanner.svelte';
 	import HomelabProject from '#lib/components/HomelabProject.svelte';
 	import Experience from '#lib/components/ExperienceTimeline.svelte';
@@ -14,12 +14,12 @@
 
 <Seo title="{name} | {title}" description="{name}: {subtitle}. {personalInfo.summary}" />
 
-<AboutSection />
-<AchievementBanner />
+<Hero />
 <HomelabProject />
+<AchievementBanner />
 <TechnicalSkills />
 <Experience />
-<div class="mb-16 grid gap-8 lg:grid-cols-3">
+<div class="grid gap-12 lg:grid-cols-3">
 	<Education />
 	<LanguagesList />
 </div>

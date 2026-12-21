@@ -1,1 +1,19 @@
 @import 'tailwindcss';
+
+/* Self-hosted variable fonts (imported in +layout.svelte); the CSP allows only same-origin fonts. */
+@theme {
+	--font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+	--color-accent: var(--color-cyan-400);
+}
+
+html {
+	scroll-behavior: smooth;
+	color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}

@@ -8,6 +8,9 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import { playwright } from '@vitest/browser-playwright';
 
 export default defineConfig({
+	// Vite inlines small assets as data: URLs; the CSP's font-src 'self' blocks data: fonts, so
+	// font files always stay separate files.
+	build: { assetsInlineLimit: (file) => (/\.woff2?$/.test(file) ? false : undefined) },
 	plugins: [
 		tailwindcss(),
 		sveltekit({

@@ -51,6 +51,8 @@ export interface PersonalInfo {
 	homelabProject: Banner;
 	koodAchievement: Banner;
 	summary: string;
+	/** Headline numbers shown under the intro on the home page. */
+	highlights: { value: string; label: string }[];
 	coreCompetencies: { icon: string; title: string; skills: Skill[] }[];
 	experience: {
 		title: string;
@@ -109,7 +111,7 @@ export const personalInfo: PersonalInfo = {
 			icon: 'M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z',
 			text: 'HOMELAB PROJECT'
 		},
-		title: '🔧 Homelab Infrastructure',
+		title: 'Homelab Infrastructure',
 		subtitle: 'OPNSense Router + Proxmox K3s Cluster',
 		description:
 			'Built a production-grade homelab to develop enterprise DevOps skills. Designed and deployed a high-availability K3s cluster across 3 Proxmox nodes, BGP peering with WAN point for ingress routes. Implemented GitOps-centric workflows with IaC: orchestration, automated provisioning, and ArgoCD with Helm charts as cluster building blocks. Achieved automated, version-controlled infrastructure that demonstrates an understanding of scalable cloud-native architectures.',
@@ -151,7 +153,7 @@ export const personalInfo: PersonalInfo = {
 			icon: 'M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z',
 			text: 'TOP ACHIEVEMENT'
 		},
-		title: '🏆 Graduated #1 at kood/Jõhvi',
+		title: 'Graduated #1 at kood/Jõhvi',
 		subtitle: 'Batch 4 - Full-Stack Developer with DevOps Specialization',
 		description:
 			'Invested thousands of hours to rank #1 among 90+ developers during intensive 18-month training, completing most bonus tasks. Engineered a full-stack web forum with JWT and OAuth, real-time AJAX updates. Developed a Canvas-free multiplayer game engine, implementing optimizations for a smooth experience. Migrated a k8s cluster to GCP, deploying and setting up a prod and test environment.',
@@ -178,6 +180,12 @@ export const personalInfo: PersonalInfo = {
 
 	summary:
 		'Versatile and motivated, with years of experience. Passionate about building reliable, scalable systems. Always pushing myself further.',
+
+	highlights: [
+		{ value: '#1', label: 'of 90+ developers in kood/Jõhvi Batch 4' },
+		{ value: '3 nodes', label: 'HA K3s cluster on Proxmox, run with GitOps' },
+		{ value: '~€250k', label: 'in losses prevented through root cause analysis' }
+	],
 
 	coreCompetencies: [
 		{
@@ -352,7 +360,7 @@ export const personalInfo: PersonalInfo = {
 			degree: 'Full-Stack Web Developer /w DevOps Specialization',
 			location: 'Estonia',
 			period: '2024 - 2025',
-			distinction: '🏆 Graduated Top 1 of Batch 4',
+			distinction: 'Graduated #1 of Batch 4',
 			details: [
 				'Completed Golang, Node.js, and DevOps specialization modules',
 				'Hands-on experience with Kubernetes and Google Cloud Platform'
