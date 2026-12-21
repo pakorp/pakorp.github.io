@@ -42,7 +42,10 @@ export default defineConfig({
 		devtoolsJson(),
 		paraglideVitePlugin({
 			project: './project.inlang',
-			outdir: './src/lib/paraglide'
+			outdir: './src/lib/paraglide',
+			// Real files (Paraglide 3 defaults to virtual modules), so svelte-check sees the same
+			// modules as the build; `npm run check` compiles them first.
+			outputStructure: 'message-modules'
 		})
 	],
 	test: {
