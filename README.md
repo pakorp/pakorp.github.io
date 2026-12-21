@@ -25,10 +25,10 @@ npm run build      # static site in build/
 
 ## Deployment
 
-Every push to `dev` runs two workflows:
+Every push to `dev` runs `.github/workflows/ci.yml`: a `verify` job (type check, lint, unit and e2e tests, build), then, only if it passes:
 
-- `deploy.yml` checks, tests and builds, then publishes `build/` to the `main` branch for GitHub Pages.
-- `image.yml` builds an unprivileged nginx image (`Dockerfile`, `deploy/`) and pushes it to GHCR. ArgoCD in the homelab cluster rolls it out to vilde.dev.
+- `pages` publishes `build/` to the `main` branch for GitHub Pages.
+- `image` builds an unprivileged nginx image (`Dockerfile`, `deploy/`) and pushes it to GHCR. ArgoCD in the homelab cluster rolls it out to vilde.dev.
 
 ---
 
