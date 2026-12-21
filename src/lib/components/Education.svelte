@@ -8,7 +8,7 @@
 		Education
 	</h2>
 	<div class="space-y-6">
-		{#each personalInfo.education as edu (edu.degree)}
+		{#each personalInfo.education as edu, i (i)}
 			<div
 				class="relative overflow-hidden rounded-xl border-2 border-blue-200/40 p-6 shadow-xl transition-all hover:shadow-2xl {edu.background
 					? ''
@@ -39,7 +39,7 @@
 					<p class="mt-1 text-base font-medium text-gray-700">{edu.institution} • {edu.location}</p>
 					<p class="mt-1 text-sm font-medium text-gray-600">{edu.period}</p>
 					<ul class="mt-4 space-y-2">
-						{#each edu.details as detail (detail)}
+						{#each edu.details as detail, i (i)}
 							<li class="flex gap-2 text-sm text-gray-700">
 								<span class="mt-0.5 font-bold text-blue-600">•</span>
 								<span>{detail}</span>

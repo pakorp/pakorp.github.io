@@ -69,7 +69,7 @@
 	</div>
 
 	<dl class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-		{#each personalInfo.highlights as h, i (h.label)}
+		{#each personalInfo.highlights as h, i (i)}
 			<!-- Label after the value visually, but first for screen readers (dt before dd). -->
 			<div
 				class="flex flex-col-reverse rounded-xl border-2 bg-gradient-to-br p-5 shadow-xl {tiles[

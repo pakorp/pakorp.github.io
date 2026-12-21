@@ -13,7 +13,7 @@
 		<div>
 			<h3 class="mb-6 text-2xl font-bold text-white">Core Competencies</h3>
 			<div class="flex flex-col gap-6">
-				{#each personalInfo.coreCompetencies as competency (competency.title)}
+				{#each personalInfo.coreCompetencies as competency, i (i)}
 					<div
 						class="rounded-2xl border border-white/30 bg-gradient-to-r from-blue-200 to-cyan-100 p-6 shadow-2xl backdrop-blur-sm transition-all duration-300 hover:shadow-blue-500/20"
 					>
@@ -24,7 +24,7 @@
 							</div>
 						</div>
 						<div class="flex flex-wrap gap-2">
-							{#each competency.skills as skill (skill.name)}
+							{#each competency.skills as skill, i (i)}
 								<span
 									class="px-3 py-1.5 {skill.color} rounded-lg text-xs font-bold shadow-lg transition-transform hover:scale-105"
 								>
@@ -45,7 +45,7 @@
 					<div class="{data.bgColor} rounded-xl border-2 p-6 shadow-xl {data.borderColor}">
 						<h4 class="mb-4 text-sm font-bold tracking-wide text-gray-900 uppercase">{category}</h4>
 						<div class="flex flex-wrap gap-2">
-							{#each data.skills as skill (skill.name)}
+							{#each data.skills as skill, i (i)}
 								<span
 									class="px-3 py-1.5 {skill.color} rounded-lg text-xs font-bold shadow-md transition-transform hover:scale-105"
 								>

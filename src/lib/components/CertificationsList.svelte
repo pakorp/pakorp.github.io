@@ -5,7 +5,7 @@
 </script>
 
 <section class="space-y-8">
-	{#each personalInfo.certificationsPage as cert (cert.name)}
+	{#each personalInfo.certificationsPage as cert, i (i)}
 		<div
 			class="relative overflow-hidden rounded-2xl border-4 p-8 shadow-2xl"
 			style="background: linear-gradient(to right, {getColor(cert.theme.gradientFrom)}, {getColor(
@@ -50,7 +50,7 @@
 					</p>
 
 					<div class="flex flex-wrap gap-2">
-						{#each cert.tags as tag (tag)}
+						{#each cert.tags as tag, i (i)}
 							<span
 								class="rounded-full bg-white/20 px-3 py-1 text-xs font-bold text-white backdrop-blur-sm"
 							>

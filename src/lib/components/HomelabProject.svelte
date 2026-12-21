@@ -51,7 +51,7 @@
 				<p class="{homelab.theme.textColors.description} mb-4">{homelab.description}</p>
 
 				<div class="flex flex-wrap gap-2">
-					{#each homelab.tags as tag (tag)}
+					{#each homelab.tags as tag, i (i)}
 						<span
 							class="px-3 py-1 {homelab.theme
 								.tagBackground} rounded-full text-xs font-bold text-white backdrop-blur-sm"

@@ -1,6 +1,8 @@
 import type { ThemeColor } from '#lib/theme.ts';
 
 // Shape of the CV data, so a typo or missing field fails `npm run check` instead of rendering blank.
+// Lists here are static and rendered in order, so components key them by position: two entries
+// may share a name (e.g. two TalTech degrees).
 export interface Skill {
 	name: string;
 	color: string;

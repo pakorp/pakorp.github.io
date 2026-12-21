@@ -8,7 +8,7 @@
 		Professional Experience
 	</h2>
 	<div class="space-y-6">
-		{#each personalInfo.experience as job (job.title)}
+		{#each personalInfo.experience as job, i (i)}
 			<div class="relative border-l-2 border-blue-400/50 pb-6 pl-10 last:border-l-0 last:pb-0">
 				<div
 					class="absolute top-0 left-0 h-4 w-4 -translate-x-1/2 rounded-full border-4 border-slate-900 bg-blue-500 shadow-lg shadow-blue-500/50"
@@ -40,7 +40,7 @@
 							</span>
 						</div>
 						<ul class="mt-4 space-y-2.5">
-							{#each job.achievements as achievement (achievement)}
+							{#each job.achievements as achievement, i (i)}
 								<li class="flex gap-3 text-sm leading-relaxed text-gray-700">
 									<span class="mt-1.5 text-xs font-bold text-blue-500">▸</span>
 									<span>{achievement}</span>

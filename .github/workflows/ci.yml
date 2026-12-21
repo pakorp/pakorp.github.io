@@ -1,7 +1,8 @@
 name: CI
 
 # Every push to dev is verified once; only a verified commit is published, to both targets:
-# - GitHub Pages: build/ is pushed to the main branch, which Pages serves.
+# - GitHub Pages: build/ is deployed with GitHub's Pages actions (Pages source: GitHub Actions),
+#   so no branch holds build output.
 # - Homelab: an nginx image serving the same build/ is pushed to GHCR. The cluster pulls it
 #   through Harbor's ghcr.io cache, and ArgoCD image-updater rolls out the newest sha-* tag within
 #   its 1 h interval (vilde-homelab, branch proxmox-k3s: argocd/apps/portfolio.yaml; updater in
@@ -55,7 +56,11 @@ jobs:
     needs: verify
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
     concurrency:
       group: pages
       cancel-in-progress: false
@@ -65,12 +70,12 @@ jobs:
           name: site
           path: build
 
-      - name: Deploy to main branch
-        uses: peaceiris/actions-gh-pages@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./build
-          publish_branch: main
+          path: build
+
+      - id: deploy
+        uses: actions/deploy-pages@v5
 
   image:
     needs: verify

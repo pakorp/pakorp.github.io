@@ -1,6 +1,5 @@
 import adapter from '@sveltejs/adapter-static';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
-import { paraglideVitePlugin } from '@inlang/paraglide-js';
 import devtoolsJson from 'vite-plugin-devtools-json';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vitest/config';
@@ -42,14 +41,7 @@ export default defineConfig({
 				}
 			}
 		}),
-		devtoolsJson(),
-		paraglideVitePlugin({
-			project: './project.inlang',
-			outdir: './src/lib/paraglide',
-			// Real files (Paraglide 3 defaults to virtual modules), so svelte-check sees the same
-			// modules as the build; `npm run check` compiles them first.
-			outputStructure: 'message-modules'
-		})
+		devtoolsJson()
 	],
 	test: {
 		expect: { requireAssertions: true },

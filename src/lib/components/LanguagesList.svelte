@@ -11,7 +11,7 @@
 		class="rounded-xl border-2 border-purple-200/40 bg-gradient-to-br from-purple-50/95 to-pink-50/95 p-6 shadow-xl"
 	>
 		<ul class="space-y-4">
-			{#each personalInfo.languages as language (language.lang)}
+			{#each personalInfo.languages as language, i (i)}
 				<li
 					class="flex items-center justify-between rounded-lg bg-white/60 p-3 transition-colors hover:bg-white/80"
 				>
@@ -35,7 +35,7 @@
 		class="rounded-xl border-2 border-green-200/40 bg-gradient-to-br from-green-50/95 to-emerald-50/95 p-5 shadow-xl"
 	>
 		<ul class="space-y-3">
-			{#each personalInfo.certifications as cert (cert)}
+			{#each personalInfo.certifications as cert, i (i)}
 				<li
 					class="flex items-start gap-3 rounded-lg bg-white/50 p-2 text-sm text-gray-700 transition-colors hover:bg-white/70"
 				>

@@ -5,7 +5,7 @@
 </script>
 
 <section class="space-y-8">
-	{#each personalInfo.projectsPage as project (project.name)}
+	{#each personalInfo.projectsPage as project, i (i)}
 		<div
 			class="relative overflow-hidden rounded-2xl border-4 p-8 shadow-2xl"
 			style="background: linear-gradient(to right, {getColor(
@@ -46,7 +46,7 @@
 					</p>
 
 					<div class="mb-4 flex flex-wrap gap-2">
-						{#each project.tags as tag (tag)}
+						{#each project.tags as tag, i (i)}
 							<span
 								class="rounded-full bg-white/20 px-3 py-1 text-xs font-bold text-white backdrop-blur-sm"
 							>
@@ -144,7 +144,7 @@
 						>
 							<p class="mb-4 text-sm font-bold tracking-wide text-white uppercase">What it does</p>
 							<ul class="space-y-3">
-								{#each project.features as feature (feature)}
+								{#each project.features as feature, i (i)}
 									<li class="flex gap-3 text-sm leading-relaxed text-white">
 										<span class="mt-0.5 font-bold">✓</span>
 										<span>{feature}</span>

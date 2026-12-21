@@ -38,7 +38,7 @@
 				<p class="{achievement.theme.textColors.description} mb-4">{achievement.description}</p>
 
 				<div class="flex flex-wrap gap-2">
-					{#each achievement.tags as tag (tag)}
+					{#each achievement.tags as tag, i (i)}
 						<span
 							class="px-3 py-1 {achievement.theme
 								.tagBackground} rounded-full text-xs font-bold text-white backdrop-blur-sm"
