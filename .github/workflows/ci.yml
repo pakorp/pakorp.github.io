@@ -2,9 +2,10 @@ name: CI
 
 # Every push to dev is verified once; only a verified commit is published, to both targets:
 # - GitHub Pages: build/ is pushed to the main branch, which Pages serves.
-# - Homelab: an nginx image is pushed to GHCR. The cluster pulls it through Harbor's ghcr.io
-#   cache, and ArgoCD image-updater rolls out new sha-* tags
-#   (vilde-homelab: argocd/apps/portfolio.yaml).
+# - Homelab: an nginx image serving the same build/ is pushed to GHCR. The cluster pulls it
+#   through Harbor's ghcr.io cache, and ArgoCD image-updater rolls out the newest sha-* tag within
+#   its 1 h interval (vilde-homelab, branch proxmox-k3s: argocd/apps/portfolio.yaml; updater in
+#   helm-charts/argocd-image-updater/values-prod.yaml).
 on:
   push:
     branches: [dev]
@@ -79,6 +80,12 @@ jobs:
       packages: write
     steps:
       - uses: actions/checkout@v7
+
+      # The verified build, not a rebuild: the Dockerfile only copies it into nginx.
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: build
 
       - uses: docker/setup-buildx-action@v4
 

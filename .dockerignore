@@ -1,7 +1,4 @@
-.git
-node_modules
-build
-.svelte-kit
-.env
-.env.*
-!.env.example
+# Only deploy/ and build/ are used; keep the context small.
+*
+!deploy/
+!build/
