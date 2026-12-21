@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { personalInfo } from '#lib/data/data.ts';
+	import { chips, tints } from '#lib/components/styles.ts';
 </script>
 
 <section class="mb-16">
@@ -26,7 +27,9 @@
 						<div class="flex flex-wrap gap-2">
 							{#each competency.skills as skill, i (i)}
 								<span
-									class="px-3 py-1.5 {skill.color} rounded-lg text-xs font-bold shadow-lg transition-transform hover:scale-105"
+									class="px-3 py-1.5 {chips[
+										skill.color
+									]} rounded-lg text-xs font-bold shadow-lg transition-transform hover:scale-105"
 								>
 									{skill.name}
 								</span>
@@ -42,12 +45,14 @@
 			<h3 class="mb-6 text-2xl font-bold text-white">Technical Skills</h3>
 			<div class="flex flex-col gap-6">
 				{#each Object.entries(personalInfo.technicalSkills) as [category, data] (category)}
-					<div class="{data.bgColor} rounded-xl border-2 p-6 shadow-xl {data.borderColor}">
+					<div class="rounded-xl border-2 p-6 shadow-xl {tints[data.tint]}">
 						<h4 class="mb-4 text-sm font-bold tracking-wide text-gray-900 uppercase">{category}</h4>
 						<div class="flex flex-wrap gap-2">
 							{#each data.skills as skill, i (i)}
 								<span
-									class="px-3 py-1.5 {skill.color} rounded-lg text-xs font-bold shadow-md transition-transform hover:scale-105"
+									class="px-3 py-1.5 {chips[
+										skill.color
+									]} rounded-lg text-xs font-bold shadow-md transition-transform hover:scale-105"
 								>
 									{skill.name}
 								</span>

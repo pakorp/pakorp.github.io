@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { personalInfo } from '#lib/data/data.ts';
+	import Icon from '#lib/components/icons/Icon.svelte';
 </script>
 
 <section>
@@ -39,19 +40,7 @@
 				<li
 					class="flex items-start gap-3 rounded-lg bg-white/50 p-2 text-sm text-gray-700 transition-colors hover:bg-white/70"
 				>
-					<svg
-						class="mt-0.5 h-5 w-5 flex-shrink-0 text-green-600"
-						fill="none"
-						stroke="currentColor"
-						viewBox="0 0 24 24"
-					>
-						<path
-							stroke-linecap="round"
-							stroke-linejoin="round"
-							stroke-width="2.5"
-							d="M5 13l4 4L19 7"
-						/>
-					</svg>
+					<Icon name="check" class="mt-0.5 h-5 w-5 flex-shrink-0 text-green-600" />
 					<span class="font-medium">{cert}</span>
 				</li>
 			{/each}

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { personalInfo } from '#lib/data/data.ts';
 	import Seo from '#lib/components/Seo.svelte';
-	import CertificationsList from '#lib/components/CertificationsList.svelte';
+	import GradientCard from '#lib/components/GradientCard.svelte';
 </script>
 
 <Seo
@@ -18,4 +18,25 @@
 	<p class="ml-6 text-xl text-gray-400">Learning never stops</p>
 </div>
 
-<CertificationsList />
+<section class="space-y-8">
+	{#each personalInfo.certificationsPage as cert, i (i)}
+		<GradientCard
+			classic
+			tone={cert.tone}
+			badge={{ icon: 'certificate', text: 'CERTIFICATION' }}
+			title="📜 {cert.name}"
+			subtitle="{cert.issuer} • {cert.date}"
+			description={cert.description}
+			tags={cert.tags}
+			image={{
+				src: cert.imageUrl,
+				alt: `${cert.name} certificate`,
+				width: 1200,
+				height: 849,
+				href: cert.pdfUrl,
+				caption: 'Click to view full certificate',
+				reveal: 'hover'
+			}}
+		/>
+	{/each}
+</section>
