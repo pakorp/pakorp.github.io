@@ -284,6 +284,13 @@ export const personalInfo: PersonalInfo = {
 
 	education: [
 		{
+			institution: 'Tallinn University of Technology (TalTech)',
+			degree: "Hardware Development and Programming (Bachelor's)",
+			location: 'Estonia',
+			period: '2026 - Present',
+			details: ['Studying alongside my role at CARIAD']
+		},
+		{
 			institution: 'kood/Jõhvi',
 			degree: 'Full-Stack Web Developer /w DevOps Specialization',
 			location: 'Estonia',
@@ -310,6 +317,7 @@ export const personalInfo: PersonalInfo = {
 	],
 
 	certifications: [
+		'ITIL 4 Foundation (PeopleCert, 2026)',
 		'CISCO Networking Experience (TalTech)',
 		'DevOps Specialization (kood/Jõhvi)',
 		'Full-Stack Web Development (kood/Jõhvi)'
