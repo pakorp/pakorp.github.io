@@ -125,20 +125,18 @@ export const classicTones: Record<Exclude<Tone, 'ocean'>, ToneClasses> = {
 };
 
 export const chips: Record<ChipColor, string> = {
-	'blue-500': 'bg-blue-500 text-white',
 	'blue-600': 'bg-blue-600 text-white',
 	'blue-700': 'bg-blue-700 text-white',
-	'orange-600': 'bg-orange-600 text-white',
-	'sky-600': 'bg-sky-600 text-white',
+	'orange-700': 'bg-orange-700 text-white',
+	'sky-700': 'bg-sky-700 text-white',
 	'purple-600': 'bg-purple-600 text-white',
-	'cyan-600': 'bg-cyan-600 text-white',
+	'cyan-700': 'bg-cyan-700 text-white',
 	'red-600': 'bg-red-600 text-white',
 	'indigo-600': 'bg-indigo-600 text-white',
 	'green-500': 'bg-green-500 text-gray-900',
-	'green-600': 'bg-green-600 text-white',
 	'green-700': 'bg-green-700 text-white',
 	'gray-800': 'bg-gray-800 text-white',
-	'teal-600': 'bg-teal-600 text-white',
+	'teal-700': 'bg-teal-700 text-white',
 	'yellow-500': 'bg-yellow-500 text-gray-900'
 };
 

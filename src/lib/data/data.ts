@@ -8,22 +8,20 @@ import type { IconName } from '#lib/components/icons/icons.ts';
 
 /** Colour scheme of a gradient card. */
 export type Tone = 'ocean' | 'blue' | 'teal' | 'sunset' | 'amber' | 'ember';
-/** Colour of a skill chip: a Tailwind palette name and shade. */
+/** Colour of a skill chip: a Tailwind palette name and shade, dark enough for its label (WCAG AA). */
 export type ChipColor =
-	| 'blue-500'
 	| 'blue-600'
 	| 'blue-700'
-	| 'orange-600'
-	| 'sky-600'
+	| 'orange-700'
+	| 'sky-700'
 	| 'purple-600'
-	| 'cyan-600'
+	| 'cyan-700'
 	| 'red-600'
 	| 'indigo-600'
 	| 'green-500'
-	| 'green-600'
 	| 'green-700'
 	| 'gray-800'
-	| 'teal-600'
+	| 'teal-700'
 	| 'yellow-500';
 /** Background tint of a technical-skills group. */
 export type Tint = 'green' | 'amber' | 'sky' | 'teal' | 'gold';
@@ -189,11 +187,11 @@ export const personalInfo: PersonalInfo = {
 			title: 'DevOps & Orchestration',
 			skills: [
 				{ name: 'K8s (Kubernetes)', color: 'blue-600' },
-				{ name: 'K3s (Kubernetes)', color: 'blue-500' },
-				{ name: 'ArgoCD', color: 'orange-600' },
-				{ name: 'Docker', color: 'sky-600' },
+				{ name: 'K3s (Kubernetes)', color: 'blue-600' },
+				{ name: 'ArgoCD', color: 'orange-700' },
+				{ name: 'Docker', color: 'sky-700' },
 				{ name: 'High Availability Design', color: 'purple-600' },
-				{ name: 'Containerization', color: 'cyan-600' }
+				{ name: 'Containerization', color: 'cyan-700' }
 			]
 		},
 		{
@@ -203,26 +201,26 @@ export const personalInfo: PersonalInfo = {
 				{ name: 'Terraform', color: 'purple-600' },
 				{ name: 'Ansible', color: 'red-600' },
 				{ name: 'Declarative Provisioning', color: 'indigo-600' },
-				{ name: 'Cloud Architecture', color: 'cyan-600' }
+				{ name: 'Cloud Architecture', color: 'cyan-700' }
 			]
 		},
 		{
 			icon: '☁️',
 			title: 'Cloud & Virtualization',
 			skills: [
-				{ name: 'GCP', color: 'blue-500' },
-				{ name: 'Proxmox VE', color: 'orange-600' },
+				{ name: 'GCP', color: 'blue-600' },
+				{ name: 'Proxmox VE', color: 'orange-700' },
 				{ name: 'KVM/QEMU', color: 'red-600' },
 				{ name: 'Xen Hypervisor', color: 'blue-700' },
-				{ name: 'VirtualBox', color: 'sky-600' }
+				{ name: 'VirtualBox', color: 'sky-700' }
 			]
 		},
 		{
 			icon: '⚙️',
 			title: '8D Problem Solving',
 			skills: [
-				{ name: 'Root Cause Analysis', color: 'blue-500' },
-				{ name: 'Blameless Postmortem', color: 'orange-600' },
+				{ name: 'Root Cause Analysis', color: 'blue-600' },
+				{ name: 'Blameless Postmortem', color: 'orange-700' },
 				{ name: 'Failure Mode and Effects Analysis', color: 'red-600' }
 			]
 		}
@@ -304,10 +302,10 @@ export const personalInfo: PersonalInfo = {
 			tint: 'green',
 			skills: [
 				{ name: 'Go', color: 'green-700' },
-				{ name: 'Python', color: 'green-600' },
+				{ name: 'Python', color: 'green-700' },
 				{ name: 'JavaScript&Node.js', color: 'green-500' },
 				{ name: 'SvelteKit&Tailwind', color: 'green-500' },
-				{ name: 'Java', color: 'green-600' }
+				{ name: 'Java', color: 'green-700' }
 			]
 		},
 		'CI/CD & Version Control': {
@@ -315,7 +313,7 @@ export const personalInfo: PersonalInfo = {
 			skills: [
 				{ name: 'GitHub', color: 'gray-800' },
 				{ name: 'GitHub Actions', color: 'blue-600' },
-				{ name: 'GitLab CI/CD', color: 'teal-600' }
+				{ name: 'GitLab CI/CD', color: 'teal-700' }
 			]
 		},
 		'Operating Systems': {
@@ -328,7 +326,7 @@ export const personalInfo: PersonalInfo = {
 		'Design Patterns': {
 			tint: 'teal',
 			skills: [
-				{ name: 'RESTful APIs', color: 'green-600' },
+				{ name: 'RESTful APIs', color: 'green-700' },
 				{ name: 'OOP', color: 'purple-600' },
 				{ name: 'IaC', color: 'indigo-600' },
 				{ name: 'HA Systems', color: 'red-600' },
@@ -338,9 +336,9 @@ export const personalInfo: PersonalInfo = {
 		'Databases & Diagramming': {
 			tint: 'gold',
 			skills: [
-				{ name: 'PostgreSQL', color: 'green-600' },
+				{ name: 'PostgreSQL', color: 'green-700' },
 				{ name: 'MermaidJS', color: 'purple-600' },
-				{ name: 'ERDs', color: 'teal-600' }
+				{ name: 'ERDs', color: 'teal-700' }
 			]
 		}
 	},
