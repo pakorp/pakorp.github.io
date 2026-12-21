@@ -1,6 +1,6 @@
 name: CI
 
-# Every push to dev is verified once; only a verified commit is published, to both targets:
+# Every push to main is verified once; only a verified commit is published, to both targets:
 # - GitHub Pages: build/ is deployed with GitHub's Pages actions (Pages source: GitHub Actions),
 #   so no branch holds build output.
 # - Homelab: an nginx image serving the same build/ is pushed to GHCR. The cluster pulls it
@@ -9,7 +9,7 @@ name: CI
 #   helm-charts/argocd-image-updater/values-prod.yaml).
 on:
   push:
-    branches: [dev]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
