@@ -33,9 +33,9 @@
 								clip-rule="evenodd"
 							/>
 						</svg>
-						<span class="text-sm font-bold" style="color: {getColor(cert.theme.badgeTextColor)}"
-							>CERTIFICATION</span
-						>
+						<span class="text-sm font-bold" style="color: {getColor(cert.theme.badgeTextColor)}">
+							CERTIFICATION
+						</span>
 					</div>
 
 					<h2 class="mb-3 text-4xl font-bold text-white">📜 {cert.name}</h2>
@@ -53,8 +53,9 @@
 						{#each cert.tags as tag (tag)}
 							<span
 								class="rounded-full bg-white/20 px-3 py-1 text-xs font-bold text-white backdrop-blur-sm"
-								>{tag}</span
 							>
+								{tag}
+							</span>
 						{/each}
 					</div>
 				</div>

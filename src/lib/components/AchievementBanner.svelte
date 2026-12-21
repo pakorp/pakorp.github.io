@@ -24,9 +24,9 @@
 					>
 						<path d={achievement.badge.icon} />
 					</svg>
-					<span class="{achievement.theme.badgeTextColor} text-sm font-bold"
-						>{achievement.badge.text}</span
-					>
+					<span class="{achievement.theme.badgeTextColor} text-sm font-bold">
+						{achievement.badge.text}
+					</span>
 				</div>
 
 				<h2 class="text-4xl font-bold {achievement.theme.textColors.title} mb-3">

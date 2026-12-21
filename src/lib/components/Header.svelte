@@ -17,8 +17,9 @@
 				<svelte:element
 					this={nameTag}
 					class="mb-3 text-5xl font-bold tracking-tight drop-shadow-md sm:text-6xl"
-					>{personalInfo.basic.name}</svelte:element
 				>
+					{personalInfo.basic.name}
+				</svelte:element>
 				<p class="mb-2 text-2xl font-light text-blue-100 sm:text-3xl">{personalInfo.basic.title}</p>
 				<p class="text-lg text-blue-200">{personalInfo.basic.subtitle}</p>
 			</div>

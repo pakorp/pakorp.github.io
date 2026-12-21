@@ -35,9 +35,9 @@
 								clip-rule="evenodd"
 							/>
 						</svg>
-						<span class="text-sm font-bold" style="color: {getColor(project.theme.badgeTextColor)}"
-							>PROJECT</span
-						>
+						<span class="text-sm font-bold" style="color: {getColor(project.theme.badgeTextColor)}">
+							PROJECT
+						</span>
 					</div>
 
 					<h2 class="mb-3 text-4xl font-bold text-white">🚀 {project.name}</h2>
@@ -49,8 +49,9 @@
 						{#each project.tags as tag (tag)}
 							<span
 								class="rounded-full bg-white/20 px-3 py-1 text-xs font-bold text-white backdrop-blur-sm"
-								>{tag}</span
 							>
+								{tag}
+							</span>
 						{/each}
 					</div>
 

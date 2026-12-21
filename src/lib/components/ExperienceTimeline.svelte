@@ -35,8 +35,9 @@
 							</div>
 							<span
 								class="rounded-full bg-white/60 px-3 py-1 text-sm font-medium whitespace-nowrap text-gray-700"
-								>{job.period}</span
 							>
+								{job.period}
+							</span>
 						</div>
 						<ul class="mt-4 space-y-2.5">
 							{#each job.achievements as achievement (achievement)}

@@ -63,7 +63,7 @@
 
 				{#if live}
 					<div class="mt-6">
-						<div class:hidden={!anyLoaded}>
+						<div class={{ hidden: !anyLoaded }}>
 							<p
 								class="text-xs font-bold tracking-wide uppercase {homelab.theme.textColors
 									.clickHint} mb-2"
@@ -79,8 +79,7 @@
 											width="131"
 											height="40"
 											referrerpolicy="no-referrer"
-											class="h-10 w-auto"
-											class:hidden={!loaded[app]}
+											class={['h-10 w-auto', { hidden: !loaded[app] }]}
 											onload={() => (loaded[app] = true)}
 											onerror={() => (failed[app] = true)}
 										/>
@@ -93,8 +92,9 @@
 							target="_blank"
 							rel="noopener noreferrer"
 							class="mt-3 inline-block text-sm font-semibold text-white underline underline-offset-4 hover:text-cyan-100"
-							>{live.dashboard.text} &rarr;</a
 						>
+							{live.dashboard.text} &rarr;
+						</a>
 					</div>
 				{/if}
 			</div>
