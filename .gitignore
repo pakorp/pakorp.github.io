@@ -40,3 +40,6 @@ storybook-static
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# inlang plugin download cache
+project.inlang/cache
