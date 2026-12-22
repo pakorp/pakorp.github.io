@@ -1,0 +1,36 @@
+name: PR title
+
+# A squash merge turns the pull request title into the commit on main, so the title has to be a
+# Conventional Commit (commitlint.config.js; the same rules the commit-msg hook applies locally).
+# Its own workflow so that renaming a PR re-runs only this check, not the whole of CI.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, reopened, synchronize, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-title-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  conventional-title:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci --ignore-scripts
+
+      # The title goes in through an environment variable, never into the script text, so a
+      # crafted title cannot inject commands.
+      - name: Check the title
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: printf '%s\n' "$TITLE" | npx --no-install commitlint

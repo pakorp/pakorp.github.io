@@ -1,0 +1,4 @@
+#!/bin/sh
+# Checks the commit message against Conventional Commits (commitlint.config.js).
+# Skip once with: git commit --no-verify
+exec npx --no-install commitlint --edit "$1"
