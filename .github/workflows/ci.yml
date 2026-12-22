@@ -1,5 +1,7 @@
 name: CI
 
+# Every pull request into main is verified (the `verify` job below, and nothing is published); the
+# ruleset in .github/rulesets/main.json requires that check to pass before a PR can be merged.
 # Every push to main is verified once; only a verified commit is published, to both targets:
 # - GitHub Pages: build/ is deployed with GitHub's Pages actions (Pages source: GitHub Actions),
 #   so no branch holds build output.
@@ -9,6 +11,8 @@ name: CI
 #   helm-charts/argocd-image-updater/values-prod.yaml).
 on:
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
   workflow_dispatch:
 
@@ -60,7 +64,9 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+      # The publishing jobs below only run on pushes, so a pull request skips these two uploads.
       - uses: actions/upload-artifact@v7
+        if: github.event_name != 'pull_request'
         with:
           name: site
           path: build/
@@ -70,11 +76,13 @@ jobs:
       # Uploaded here rather than in the pages job: deploy-pages can look for the artifact before a
       # same-job upload is listed, and re-running a pages job that uploads leaves two artifacts.
       - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
         with:
           path: build/
 
   pages:
     needs: verify
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -91,6 +99,7 @@ jobs:
 
   image:
     needs: verify
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: read

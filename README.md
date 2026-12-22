@@ -30,10 +30,18 @@ npm run verify     # everything CI's verify job runs
 
 ## Deployment
 
-Every push to `main` runs `.github/workflows/ci.yml`: a `verify` job (type check, lint, unit tests, e2e tests including axe accessibility checks, Lighthouse score floors, build), then, only if it passes:
+Every pull request into `main` runs the `verify` job of `.github/workflows/ci.yml` (nothing is published). Every push to `main` runs it too: a `verify` job (type check, lint, unit tests, e2e tests including axe accessibility checks, Lighthouse score floors, build), then, only if it passes:
 
 - `pages` deploys that `build/` to GitHub Pages with GitHub's Pages actions (repo setting: Pages source = GitHub Actions). No branch holds build output.
 - `image` copies that same verified `build/` into an unprivileged nginx image (`Dockerfile`, `deploy/`) and pushes it to GHCR. ArgoCD in the homelab cluster rolls it out to vilde.dev within about an hour. To build the image locally, run `npm run build` first.
+
+## Branch rules
+
+`main` is protected by a GitHub ruleset, kept as code in [`.github/rulesets/main.json`](.github/rulesets/main.json): no deleting it or force-pushing to it, and every change arrives by pull request whose `verify` check (the CI job above, run on each PR) has passed. Reviews are not required, since this is a one-person repository; the check is the gate. A repository admin can still merge a PR without waiting for the check, as an escape hatch, but cannot push straight to `main`.
+
+To apply or update it: `gh api repos/pakorp/pakorp.github.io/rulesets --method POST --input .github/rulesets/main.json` (or `PUT .../rulesets/<id>` to change an existing one), or import the file under Settings → Rules → Rulesets.
+
+Practices followed here, with their sources: [GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow) (branch, PR, merge), [rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets) for branch protection, and [How to Write a Git Commit Message](https://cbea.ms/git-commit/) for commits.
 
 ---
 
