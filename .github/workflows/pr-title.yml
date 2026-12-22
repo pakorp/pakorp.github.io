@@ -3,6 +3,10 @@ name: PR title
 # A squash merge turns the pull request title into the commit on main, so the title has to be a
 # Conventional Commit (commitlint.config.js; the same rules the commit-msg hook applies locally).
 # Its own workflow so that renaming a PR re-runs only this check, not the whole of CI.
+#
+# It checks out the base branch, not the pull request: the rules and the lockfile come from main,
+# so a PR cannot loosen commitlint.config.js to pass its own title, and a broken or in-progress
+# dependency change (a Dependabot bump that fails `npm ci`) cannot fail a check about a title.
 on:
   pull_request:
     branches: [main]
@@ -20,6 +24,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:

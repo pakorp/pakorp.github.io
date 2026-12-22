@@ -34,4 +34,22 @@ describe('GitHub Actions workflows', () => {
 		const dependabot = readFileSync(join(process.cwd(), '.github', 'dependabot.yml'), 'utf8');
 		expect(dependabot).toMatch(/package-ecosystem:\s*github-actions/);
 	});
+
+	it('checks PR titles against the rules on the base branch, not the pull request', () => {
+		const text = readFileSync(join(dir, 'pr-title.yml'), 'utf8');
+		expect(text).toContain('ref: ${{ github.event.pull_request.base.sha }}');
+		// the title reaches the script through the environment, never as part of the script text
+		expect(text).not.toMatch(/run:.*\$\{\{\s*github\.event\.pull_request\.title/);
+	});
+
+	it('holds back major bumps of typescript and @types/node', () => {
+		const dependabot = readFileSync(join(process.cwd(), '.github', 'dependabot.yml'), 'utf8');
+		for (const name of ['typescript', "'@types/node'"]) {
+			expect(dependabot).toMatch(
+				new RegExp(
+					`dependency-name:\\s*${name}\\s+update-types:\\s*\\['version-update:semver-major'\\]`
+				)
+			);
+		}
+	});
 });
