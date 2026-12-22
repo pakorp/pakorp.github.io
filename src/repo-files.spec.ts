@@ -17,6 +17,7 @@ describe('licence and security policy', () => {
 		const policy = read('SECURITY.md');
 		expect(policy).toMatch(/^# Security policy/);
 		expect(policy).toMatch(/[\w.+-]+@[\w.-]+\.\w+/); // a contact address
+		expect(policy).toContain('security/advisories/new'); // GitHub's private reporting form
 	});
 
 	it('links both from the README', () => {
