@@ -8,6 +8,14 @@ updates:
     commit-message:
       prefix: build
       include: scope
+    # Held back on purpose, until the tools around them catch up:
+    # - typescript 7: typescript-eslint supports TypeScript below 6.1, so `npm ci` fails on 7.
+    # - @types/node: must track the Node major that CI and the Dockerfile run (24), not the latest.
+    ignore:
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     groups:
       npm:
         patterns: ['*']
