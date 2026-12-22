@@ -2,8 +2,13 @@
 
 ## Reporting a vulnerability
 
-Please do not open a public issue or pull request for a security problem. Email
-**paul.m.korp@gmail.com** with the subject "Security: pakorp.github.io" and include:
+Please do not report a security problem in a public pull request. Use GitHub's private
+vulnerability reporting: open the **Security** tab of this repository and choose **Report a
+vulnerability**, or go straight to
+<https://github.com/pakorp/pakorp.github.io/security/advisories/new>. Only I can see the report.
+
+If you cannot use GitHub, email **paul.m.korp@gmail.com** with the subject
+"Security: pakorp.github.io". Either way, include:
 
 - what you found and where (a URL, or a file and line in this repository),
 - the steps to reproduce it,
@@ -39,4 +44,6 @@ versions to patch.
   changes arrive by pull request and must pass the `verify` check (type check, lint, tests,
   accessibility and performance gates).
 - GitHub Actions are pinned to commit SHAs, and Dependabot proposes npm and Actions updates weekly.
-- Secret scanning with push protection is enabled, and commits are signed.
+- Dependabot alerts and security updates are on, so a known-vulnerable dependency gets an alert and a
+  fix pull request.
+- Secret scanning with push protection is enabled, and `main` only accepts signed commits.

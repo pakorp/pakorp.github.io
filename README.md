@@ -37,7 +37,7 @@ Every pull request into `main` runs the `verify` job of `.github/workflows/ci.ym
 
 ## Branch rules
 
-`main` is protected by a GitHub ruleset, kept as code in [`.github/rulesets/main.json`](.github/rulesets/main.json): no deleting it or force-pushing to it, and every change arrives by pull request whose `verify` check (the CI job above, run on each PR) and `conventional-title` check (below) have passed. Reviews are not required, since this is a one-person repository; the check is the gate. A repository admin can still merge a PR without waiting for the check, as an escape hatch, but cannot push straight to `main`.
+`main` is protected by a GitHub ruleset, kept as code in [`.github/rulesets/main.json`](.github/rulesets/main.json): no deleting it or force-pushing to it, only signed commits, and every change arrives by pull request whose `verify` check (the CI job above, run on each PR) and `conventional-title` check (below) have passed. Reviews are not required, since this is a one-person repository; the check is the gate. A repository admin can still merge a PR without waiting for the check, as an escape hatch, but cannot push straight to `main`.
 
 To apply or update it: `gh api repos/pakorp/pakorp.github.io/rulesets --method POST --input .github/rulesets/main.json` (or `PUT .../rulesets/<id>` to change an existing one), or import the file under Settings → Rules → Rulesets.
 
@@ -53,7 +53,7 @@ Commits follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.
 
 - locally, by the `commit-msg` hook in `.githooks/` (installed by `npm ci`; skip once with `git commit --no-verify`);
 - in CI, on the pull request title (`.github/workflows/pr-title.yml`, the `conventional-title` check), because
-- pull requests are **squash-merged** (the only merge method the repository allows): the PR title becomes the one commit on `main`, and the PR description its body. One PR is one commit, and `git log` on `main` reads as a changelog.
+- pull requests are **squash-merged** (the only merge method the repository allows): the PR title becomes the one commit on `main`, and the PR description its body. One PR is one commit, and `git log` on `main` reads as a changelog. Auto-merge is on (`gh pr merge --auto --squash` merges once the required checks pass) and merged branches are deleted automatically.
 
 History before this convention was adopted is not rewritten. Dependabot's titles are made valid with a `build`/`ci` prefix in `.github/dependabot.yml`.
 
