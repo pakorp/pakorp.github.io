@@ -45,6 +45,14 @@ Every GitHub Action in the workflow is pinned to a full commit SHA rather than a
 
 Practices followed here, with their sources: [GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow) (branch, PR, merge), [rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets) for branch protection, and [How to Write a Git Commit Message](https://cbea.ms/git-commit/) for commits.
 
+## License and security
+
+The **source code** (the SvelteKit and Tailwind site, build scripts, tests and workflows) is under the [MIT License](LICENSE).
+
+That does **not** cover the personal content in this repository, which stays all rights reserved: the text in `src/lib/data/data.ts` (summary, experience, education and the rest of my CV), the certificates and diplomas in `static/certs/`, my own images and screenshots in `static/img/`, and the employer and school logos there, which are trademarks of their owners. If you use this site as a template, replace all of that with your own.
+
+To report a security problem, see [SECURITY.md](SECURITY.md).
+
 ---
 
 _Top graduate of kood/Jõhvi Batch 4 | DevOps Enthusiast | Based in Tallinn, Estonia_
