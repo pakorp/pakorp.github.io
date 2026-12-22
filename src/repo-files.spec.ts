@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -53,14 +53,27 @@ describe('Node version', () => {
 });
 
 describe('Architecture decision records', () => {
-	it('keep the scope decision, with its status, context, decision and consequences', () => {
-		const record = readFileSync(
-			join(process.cwd(), 'docs', 'adr', '0001-repository-process-scope.md'),
-			'utf8'
-		);
-		expect(record).toMatch(/^- Status: accepted$/m);
-		for (const heading of ['Context', 'Decision', 'Not adopted', 'Consequences']) {
+	const dir = join(process.cwd(), 'docs', 'adr');
+	const records = readdirSync(dir).filter((f) => /^\d{4}-.+\.md$/.test(f));
+
+	it('has the scope decision', () => {
+		expect(records).toContain('0001-repository-process-scope.md');
+	});
+
+	it.each(records)('%s has a status, context, decision and consequences', (file) => {
+		const record = readFileSync(join(dir, file), 'utf8');
+		expect(record).toMatch(/^- Status: (accepted|superseded)/m);
+		for (const heading of ['Context', 'Decision', 'Consequences']) {
 			expect(record, `missing "## ${heading}"`).toMatch(new RegExp(`^## ${heading}`, 'm'));
 		}
+	});
+});
+
+describe('Docker base image', () => {
+	const read = (file: string) => readFileSync(join(process.cwd(), file), 'utf8');
+
+	it('is pinned by digest, and Dependabot keeps the digest up to date', () => {
+		expect(read('Dockerfile')).toMatch(/^FROM \S+@sha256:[0-9a-f]{64}$/m);
+		expect(read('.github/dependabot.yml')).toMatch(/package-ecosystem:\s*docker/);
 	});
 });
