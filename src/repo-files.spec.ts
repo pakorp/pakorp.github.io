@@ -25,3 +25,13 @@ describe('licence and security policy', () => {
 		expect(readme).toContain('(SECURITY.md)');
 	});
 });
+
+describe('pull request template', () => {
+	it('asks for what, look, checks and notes, and for the verify run', () => {
+		const template = read('.github/pull_request_template.md');
+		for (const heading of ['## What', '## Look', '## Checks', '## Notes for review']) {
+			expect(template).toContain(heading);
+		}
+		expect(template).toContain('npm run verify');
+	});
+});
