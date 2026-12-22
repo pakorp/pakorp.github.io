@@ -9,6 +9,9 @@ name: CI
 #   through Harbor's ghcr.io cache, and ArgoCD image-updater rolls out the newest sha-* tag within
 #   its 1 h interval (vilde-homelab, branch proxmox-k3s: argocd/apps/portfolio.yaml; updater in
 #   helm-charts/argocd-image-updater/values-prod.yaml).
+# Actions are pinned to commit SHAs, not tags (a tag can be moved), with the release in the comment.
+# Dependabot (.github/dependabot.yml) bumps the SHA and the comment together; a unit test
+# (src/workflows.spec.ts) fails if an unpinned action is added.
 on:
   push:
     branches: [main]
@@ -27,9 +30,9 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
@@ -56,7 +59,7 @@ jobs:
         env:
           LH_REPORT_DIR: lighthouse-reports
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() }}
         with:
           name: lighthouse-reports
@@ -65,7 +68,7 @@ jobs:
           retention-days: 7
 
       # The publishing jobs below only run on pushes, so a pull request skips these two uploads.
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: github.event_name != 'pull_request'
         with:
           name: site
@@ -75,7 +78,7 @@ jobs:
 
       # Uploaded here rather than in the pages job: deploy-pages can look for the artifact before a
       # same-job upload is listed, and re-running a pages job that uploads leaves two artifacts.
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: github.event_name != 'pull_request'
         with:
           path: build/
@@ -95,7 +98,7 @@ jobs:
       cancel-in-progress: false
     steps:
       - id: deploy
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
   image:
     needs: verify
@@ -105,31 +108,31 @@ jobs:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # The verified build, not a rebuild: the Dockerfile only copies it into nginx.
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: site
           path: build
 
-      - uses: docker/setup-buildx-action@v4
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
-      - uses: docker/login-action@v4
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - id: meta
-        uses: docker/metadata-action@v6
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         with:
           images: ghcr.io/${{ github.repository_owner }}/portfolio
           tags: |
             type=sha,prefix=sha-,format=short
             type=raw,value=latest
 
-      - uses: docker/build-push-action@v7
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
           push: true

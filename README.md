@@ -41,6 +41,8 @@ Every pull request into `main` runs the `verify` job of `.github/workflows/ci.ym
 
 To apply or update it: `gh api repos/pakorp/pakorp.github.io/rulesets --method POST --input .github/rulesets/main.json` (or `PUT .../rulesets/<id>` to change an existing one), or import the file under Settings → Rules → Rulesets.
 
+Every GitHub Action in the workflow is pinned to a full commit SHA rather than a tag, with the release in a trailing comment; Dependabot keeps the pins current and `src/workflows.spec.ts` fails if an unpinned action appears ([security hardening for GitHub Actions](https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions)).
+
 Practices followed here, with their sources: [GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow) (branch, PR, merge), [rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets) for branch protection, and [How to Write a Git Commit Message](https://cbea.ms/git-commit/) for commits.
 
 ---
