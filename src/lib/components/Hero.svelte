@@ -2,7 +2,7 @@
 	import { personalInfo } from '#lib/data/data.ts';
 	import Icon from '#lib/components/icons/Icon.svelte';
 
-	const { name, title, subtitle, email, github, linkedin, location } = personalInfo.basic;
+	const { name, title, subtitle, email, github, linkedin, location, cvUrl } = personalInfo.basic;
 	const current = personalInfo.experience[0];
 	// "IT Services Change & Release Specialist (Digital Services)" → without the parenthesis.
 	const role = current.title.replace(/\s*\(.*\)$/, '');
@@ -44,6 +44,15 @@
 		>
 			<Icon name="mail" /> Get in touch
 		</a>
+		<!-- eslint-disable svelte/no-navigation-without-resolve -- the CV PDF is a static file, not a route -->
+		<a
+			href={cvUrl}
+			download
+			class="inline-flex items-center gap-2 rounded-lg bg-emerald-700 px-5 py-3 text-sm font-bold text-white shadow-xl transition-all hover:scale-105 hover:bg-emerald-600"
+		>
+			<Icon name="download" /> Download CV
+		</a>
+		<!-- eslint-enable svelte/no-navigation-without-resolve -->
 		<a
 			href="https://{github}"
 			target="_blank"

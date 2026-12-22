@@ -13,7 +13,7 @@
 </script>
 
 <header
-	class="sticky top-0 z-50 border-b-4 border-indigo-400 bg-gradient-to-r from-cyan-500 to-blue-500 text-white shadow-2xl"
+	class="sticky top-0 z-50 border-b-4 border-indigo-400 bg-gradient-to-r from-cyan-500 to-blue-500 text-white shadow-2xl print:hidden"
 >
 	<div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-6">
 		<a href={resolve('/')} class="flex items-center gap-2.5 font-bold text-white drop-shadow-sm">

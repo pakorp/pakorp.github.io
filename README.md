@@ -16,11 +16,12 @@ Needs Node 22.17+ (SvelteKit 3); CI and the image use Node 24.
 
 ```sh
 npm ci
-npm run dev        # dev server
+npm run dev        # dev server (the "Download CV" links 404 here: the PDF is made by `npm run build`)
 npm run check      # svelte-check
 npm run lint       # prettier + eslint
 npm run test:unit  # vitest (browser tests need: npx playwright install chromium)
-npm run build      # static site in build/
+npm run build      # static site in build/, plus the CV PDF (needs: npx playwright install chromium)
+npm run preview    # serves SvelteKit's output, not build/: no CV PDF here (e2e checks build/ instead)
 npm run lighthouse # Lighthouse scores of the built site (run `npm run build` first); fails below the floors in scripts/lighthouse.mjs
 npm run verify     # everything CI's verify job runs
 ```

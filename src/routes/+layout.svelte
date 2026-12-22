@@ -24,7 +24,7 @@
 
 <div class="min-h-screen bg-gradient-to-br from-slate-900 via-zinc-900 to-slate-900">
 	<!-- Dotted background pattern -->
-	<div class="pointer-events-none fixed inset-0 opacity-10">
+	<div class="pointer-events-none fixed inset-0 opacity-10 print:hidden">
 		<div
 			class="absolute inset-0"
 			style="background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0); background-size: 40px 40px;"
@@ -33,7 +33,7 @@
 
 	<div class="relative">
 		<Header />
-		<main class="mx-auto max-w-6xl px-6 py-12 sm:py-16">
+		<main class="mx-auto max-w-6xl px-6 py-12 sm:py-16 print:max-w-none print:p-0">
 			{@render children?.()}
 		</main>
 		<Footer />
