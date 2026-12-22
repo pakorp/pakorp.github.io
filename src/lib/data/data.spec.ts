@@ -35,3 +35,10 @@ describe('certificationsPage', () => {
 		expect(new Set(pdfs).size).toBe(pdfs.length);
 	});
 });
+
+// The PDF is not in static/: `npm run build` renders the /cv page to it (scripts/make-cv.mjs).
+describe('cvUrl', () => {
+	it('is a root-relative PDF path', () => {
+		expect(personalInfo.basic.cvUrl).toMatch(/^\/[\w-]+\.pdf$/);
+	});
+});

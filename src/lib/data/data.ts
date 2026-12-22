@@ -55,6 +55,8 @@ export interface PersonalInfo {
 		location: string;
 		github: string;
 		linkedin: string;
+		/** The CV as a PDF. Not in static/: `npm run build` renders the /cv page to it (scripts/make-cv.mjs). */
+		cvUrl: string;
 	};
 	homelabProject: Banner;
 	koodAchievement: Banner;
@@ -118,7 +120,8 @@ export const personalInfo: PersonalInfo = {
 		email: 'paul.m.korp@gmail.com',
 		location: 'Tallinn, Estonia',
 		github: 'github.com/pakorp',
-		linkedin: 'linkedin.com/in/paul-korp-6b5709167/'
+		linkedin: 'linkedin.com/in/paul-korp-6b5709167/',
+		cvUrl: '/Paul-Korp-CV.pdf'
 	},
 
 	homelabProject: {

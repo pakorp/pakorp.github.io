@@ -6,7 +6,7 @@ import { expect, test, type Page } from '@playwright/test';
 const audit = (page: Page) =>
 	new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
 
-for (const path of ['/', '/projects', '/certs']) {
+for (const path of ['/', '/projects', '/certs', '/cv']) {
 	test(`${path} has no axe violations`, async ({ page }) => {
 		await page.goto(path);
 		const { violations } = await audit(page);

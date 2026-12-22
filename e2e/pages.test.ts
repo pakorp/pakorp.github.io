@@ -4,7 +4,8 @@ import { expect, test } from '@playwright/test';
 for (const [path, title, heading] of [
 	['/', 'Paul Korp | DevOps Enthusiast', 'Paul Korp'],
 	['/certs', 'Certifications | Paul Korp', 'Certifications'],
-	['/projects', 'Projects | Paul Korp', 'Projects']
+	['/projects', 'Projects | Paul Korp', 'Projects'],
+	['/cv', 'CV | Paul Korp', 'Paul Korp']
 ]) {
 	test(`${path} loads directly with its title and heading`, async ({ page }) => {
 		const response = await page.goto(path);

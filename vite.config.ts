@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vitest/config';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { playwright } from '@vitest/browser-playwright';
+import { personalInfo } from './src/lib/data/data.ts';
 
 export default defineConfig({
 	// Vite inlines small assets as data: URLs; the CSP's font-src 'self' blocks data: fonts, so
@@ -23,6 +24,14 @@ export default defineConfig({
 				precompress: false,
 				strict: true
 			}),
+
+			prerender: {
+				// The CV PDF is made after the build (scripts/make-cv.mjs), so the prerenderer finds
+				// its links dead. Any other broken link still fails the build.
+				handleHttpError: ({ path, message }) => {
+					if (path !== personalInfo.basic.cvUrl) throw new Error(message);
+				}
+			},
 
 			// Content-Security-Policy as a <meta> tag with hashes of SvelteKit's inline scripts.
 			// frame-ancestors can't be set in <meta>; nginx sends it (deploy/security-headers.conf).
