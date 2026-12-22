@@ -1,11 +1,13 @@
 <!--
-Title: imperative mood, about 50 characters, e.g. "Add a PR template" (https://cbea.ms/git-commit/).
-Delete any comment you have dealt with. Small, focused pull requests are easier to review and revert.
+Title: a Conventional Commit, `type(scope): subject`, e.g. `docs: add a pull request template`.
+Lower-case subject, no full stop, 72 characters at most. CI checks it, and because the PR is
+squash-merged it becomes the commit on main. Small, focused pull requests are easier to review and revert.
+Delete any comment you have dealt with.
 -->
 
 ## What
 
-<!-- What changes and why: the problem or goal, not a narration of the diff. Link an issue with "Closes #123" if there is one. -->
+<!-- What changes and why: the problem or goal, not a narration of the diff. This text becomes the body of the squash commit. -->
 
 ## Look
 
