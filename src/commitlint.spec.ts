@@ -4,13 +4,14 @@ import { beforeAll, describe, expect, it } from 'vitest';
 
 // What commitlint.config.js accepts and rejects: the commit-msg hook and the PR title check both
 // apply exactly these rules, so a squash-merged PR title lands on main as a valid commit.
+type LintOptions = NonNullable<Parameters<typeof lint>[2]>;
 let check: (message: string) => Promise<{ valid: boolean; errors: { name: string }[] }>;
 
 beforeAll(async () => {
 	const config = await load({}, { cwd: process.cwd() });
 	check = (message) =>
 		lint(message, config.rules, {
-			parserOpts: config.parserPreset?.parserOpts,
+			parserOpts: config.parserPreset?.parserOpts as LintOptions['parserOpts'],
 			ignores: config.ignores,
 			defaultIgnores: config.defaultIgnores
 		});
