@@ -36,3 +36,31 @@ describe('pull request template', () => {
 		expect(template).toContain('npm run verify');
 	});
 });
+
+describe('Node version', () => {
+	const root = process.cwd();
+	const read = (file: string) => readFileSync(join(root, file), 'utf8');
+	const pinned = read('.node-version').trim();
+
+	it('is one major version, shared by CI and the engines range', () => {
+		expect(pinned).toMatch(/^\d+$/);
+		const minimum = JSON.parse(read('package.json')).engines.node.match(/>=\s*(\d+)\./)?.[1];
+		expect(Number(pinned)).toBeGreaterThanOrEqual(Number(minimum));
+		expect(read('.github/workflows/ci.yml')).toContain('node-version-file: .node-version');
+		// pr-title.yml checks out the base branch, so it cannot read the file from the PR
+		expect(read('.github/workflows/pr-title.yml')).toContain(`node-version: ${pinned}`);
+	});
+});
+
+describe('Architecture decision records', () => {
+	it('keep the scope decision, with its status, context, decision and consequences', () => {
+		const record = readFileSync(
+			join(process.cwd(), 'docs', 'adr', '0001-repository-process-scope.md'),
+			'utf8'
+		);
+		expect(record).toMatch(/^- Status: accepted$/m);
+		for (const heading of ['Context', 'Decision', 'Not adopted', 'Consequences']) {
+			expect(record, `missing "## ${heading}"`).toMatch(new RegExp(`^## ${heading}`, 'm'));
+		}
+	});
+});

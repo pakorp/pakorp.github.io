@@ -1,0 +1,15 @@
+# Normalise line endings to LF in the repository, whatever the contributor's OS does.
+* text=auto eol=lf
+
+# Binary files: never convert, never diff as text.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.woff2 binary
+
+# Generated: collapsed in pull request diffs and left out of language statistics.
+package-lock.json linguist-generated=true

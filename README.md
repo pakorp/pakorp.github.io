@@ -1,5 +1,7 @@
 # Paul Korp - Portfolio & CV
 
+[![CI](https://github.com/pakorp/pakorp.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/pakorp/pakorp.github.io/actions/workflows/ci.yml) [![CodeQL](https://github.com/pakorp/pakorp.github.io/actions/workflows/codeql.yml/badge.svg)](https://github.com/pakorp/pakorp.github.io/actions/workflows/codeql.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/pakorp/pakorp.github.io/badge)](https://scorecard.dev/viewer/?uri=github.com/pakorp/pakorp.github.io)
+
 Responsive portfolio and CV built with SvelteKit and Tailwind CSS, showcasing my experience as a DevOps enthusiast and full-stack developer, my homelab, projects and certifications.
 
 **Live site:** [vilde.dev](https://vilde.dev) (canonical, served from my homelab cluster) · mirror at [pakorp.github.io](https://pakorp.github.io)
@@ -46,6 +48,10 @@ Pull requests start from [`.github/pull_request_template.md`](.github/pull_reque
 Every GitHub Action in the workflow is pinned to a full commit SHA rather than a tag, with the release in a trailing comment; Dependabot keeps the pins current and `src/workflows.spec.ts` fails if an unpinned action appears ([security hardening for GitHub Actions](https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions)).
 
 Practices followed here, with their sources: [GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow) (branch, PR, merge), [rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets) for branch protection, and [How to Write a Git Commit Message](https://cbea.ms/git-commit/) for commits.
+
+### Security checks and scope
+
+Three more workflows report on every change and weekly, without gating merges: [CodeQL](.github/workflows/codeql.yml) (static analysis of the site and the workflows), [dependency review](.github/workflows/dependency-review.yml) (known-vulnerable dependencies a pull request would add) and the [OpenSSF Scorecard](.github/workflows/scorecard.yml) behind the badge above. Which practices are applied, which are left out and why is recorded in [docs/adr/0001-repository-process-scope.md](docs/adr/0001-repository-process-scope.md).
 
 ### Commits and merging
 
