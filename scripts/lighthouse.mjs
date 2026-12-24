@@ -8,7 +8,7 @@ import { launch } from 'chrome-launcher';
 import lighthouse from 'lighthouse';
 
 const PORT = 4198;
-const PAGES = ['/', '/projects', '/certs', '/cv'];
+const PAGES = ['/', '/projects', '/certs', '/cv', '/how-its-run'];
 // Floors, not goals: set a little under what the site scores now so network noise on a CI runner
 // doesn't fail a build, but a real regression (an unoptimised image, a blocking script) does.
 // Performance is the noisiest category, so it has the most slack.

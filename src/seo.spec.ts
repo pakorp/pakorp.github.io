@@ -43,6 +43,8 @@ describe('sitemap.xml', () => {
 	it('lists every page of the site on the canonical host, and nothing else', () => {
 		const xml = sitemapXml();
 		const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-		expect(locs).toEqual(['/', '/certs', '/cv', '/projects'].map((p) => `${SITE_URL}${p}`));
+		expect(locs).toEqual(
+			['/', '/certs', '/cv', '/how-its-run', '/projects'].map((p) => `${SITE_URL}${p}`)
+		);
 	});
 });

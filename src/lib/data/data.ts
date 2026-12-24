@@ -46,6 +46,18 @@ export interface Banner {
 		dashboard: { url: string; text: string };
 	};
 }
+/** One line of a panel on the "How this site is run" page; `href` points at the file that enforces it. */
+export interface Practice {
+	text: string;
+	detail?: string;
+	href?: string;
+}
+export interface HowItsRun {
+	intro: string;
+	pipeline: { title: string; detail: string }[];
+	/** No `tone`: a plain dark panel, for text-heavy content where a gradient would cost contrast. */
+	panels: { title: string; tone?: Tone; note?: string; items: Practice[] }[];
+}
 export interface PersonalInfo {
 	basic: {
 		name: string;
@@ -84,6 +96,7 @@ export interface PersonalInfo {
 	}[];
 	languages: { lang: string; level: string; flag: string }[];
 	certifications: string[];
+	howItsRun: HowItsRun;
 	certificationsPage: {
 		name: string;
 		issuer: string;
@@ -111,6 +124,9 @@ export interface PersonalInfo {
 		tone: Tone;
 	}[];
 }
+
+const REPO = 'https://github.com/pakorp/pakorp.github.io';
+const file = (path: string) => `${REPO}/blob/main/${path}`;
 
 export const personalInfo: PersonalInfo = {
 	basic: {
@@ -389,6 +405,121 @@ export const personalInfo: PersonalInfo = {
 		'DevOps Specialization (kood/Jõhvi)',
 		'Full-Stack Web Development (kood/Jõhvi)'
 	],
+
+	howItsRun: {
+		intro:
+			'This site is also a working example of how I like to deliver software: small changes, automated checks, signed history, and a deploy I can trace from a commit to a running pod. It is a one-person repository, so the process is deliberately lean, and the practices listed below link to the file or report behind them.',
+		pipeline: [
+			{
+				title: 'Branch and pull request',
+				detail:
+					'Every change is a short-lived branch and a pull request into main. The branch ruleset forbids pushing to main directly.'
+			},
+			{
+				title: 'Checks',
+				detail:
+					'Type check, lint, unit and end-to-end tests, accessibility checks and Lighthouse floors run before the push and again in CI.'
+			},
+			{
+				title: 'Squash merge',
+				detail:
+					'The pull request title is a Conventional Commit and becomes the one signed commit on main, so the log reads as a changelog.'
+			},
+			{
+				title: 'Publish',
+				detail:
+					'The verified build, not a rebuild, goes to GitHub Pages and into an nginx container image on GHCR.'
+			},
+			{
+				title: 'Roll out',
+				detail:
+					'ArgoCD image-updater in my k3s homelab picks up the new image, usually within the hour. The home page shows the cluster status live.'
+			}
+		],
+		panels: [
+			{
+				title: 'Quality gates',
+				tone: 'blue',
+				items: [
+					{
+						text: 'One command (npm run verify) runs the same checks in the pre-push hook and in CI',
+						href: file('.github/workflows/ci.yml')
+					},
+					{
+						text: 'Type check, ESLint and Prettier on every file',
+						href: file('eslint.config.js')
+					},
+					{
+						text: 'Unit tests (Vitest) and end-to-end tests (Playwright) in a real browser',
+						href: file('e2e')
+					},
+					{
+						text: 'axe-core accessibility checks on every page, against WCAG 2.1 A and AA',
+						href: file('e2e/a11y.test.ts')
+					},
+					{
+						text: 'Lighthouse score floors on every page: a regression fails the build',
+						href: file('scripts/lighthouse.mjs')
+					},
+					{
+						text: 'A test that fails on any console, Content-Security-Policy or network error',
+						href: file('e2e/health.test.ts')
+					}
+				]
+			},
+			{
+				title: 'Supply chain and security',
+				tone: 'teal',
+				items: [
+					{
+						text: 'Every GitHub Action pinned to a commit SHA, the Docker base image to a digest',
+						href: file('docs/adr/0002-pin-the-base-image-by-digest.md')
+					},
+					{
+						text: 'Dependabot for npm, Actions and Docker, with security updates on',
+						href: file('.github/dependabot.yml')
+					},
+					{
+						text: 'CodeQL on every change, dependency review on pull requests, and a weekly npm audit',
+						href: file('.github/workflows/codeql.yml')
+					},
+					{
+						text: 'OpenSSF Scorecard, public and rerun on every push to main',
+						href: 'https://scorecard.dev/viewer/?uri=github.com/pakorp/pakorp.github.io'
+					},
+					{
+						text: 'Signed commits required, secret scanning with push protection, private vulnerability reporting',
+						href: file('SECURITY.md')
+					},
+					{
+						text: 'A Content-Security-Policy generated at build time, and security headers from nginx',
+						href: file('deploy/security-headers.conf')
+					}
+				]
+			},
+			{
+				title: 'Scope and decisions',
+				note: 'Required reviews, a merge queue and deployment approvers are off on purpose: there is one author and the site is static. Each decision is written down with the reason and what would change it.',
+				items: [
+					{
+						text: 'ADR 0001: how much process this repository carries',
+						detail: 'What is applied, what is left out, and when to revisit each.',
+						href: file('docs/adr/0001-repository-process-scope.md')
+					},
+					{
+						text: 'ADR 0002: pin the base image by digest',
+						detail: 'Why a first Scorecard run reversed an earlier decision.',
+						href: file('docs/adr/0002-pin-the-base-image-by-digest.md')
+					},
+					{
+						text: 'ADR 0003: quality standards',
+						detail: 'What "done" means for a change, and which checks enforce it.',
+						href: file('docs/adr/0003-quality-standards.md')
+					}
+				]
+			}
+		]
+	},
 
 	certificationsPage: [
 		{
