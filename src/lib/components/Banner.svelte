@@ -1,6 +1,7 @@
 <script lang="ts">
 	// A home-page banner: a GradientCard, plus live ArgoCD badges and a one-line summary when the data has `liveStatus`.
 	import { onMount } from 'svelte';
+	import { resolve } from '$app/paths';
 	import type { Banner } from '#lib/data/data.ts';
 	import GradientCard from '#lib/components/GradientCard.svelte';
 	import { tones } from '#lib/components/styles.ts';
@@ -87,16 +88,24 @@
 						{/each}
 					</div>
 				</div>
-				<!-- eslint-disable svelte/no-navigation-without-resolve -- external URL from data.ts -->
-				<a
-					href={live.dashboard.url}
-					target="_blank"
-					rel="noopener noreferrer"
-					class="mt-3 inline-block text-sm font-semibold text-white underline underline-offset-4 {t.linkHover}"
-				>
-					{live.dashboard.text} &rarr;
-				</a>
-				<!-- eslint-enable svelte/no-navigation-without-resolve -->
+				<div class="flex flex-wrap gap-x-6 gap-y-2 pt-3">
+					<!-- eslint-disable svelte/no-navigation-without-resolve -- external URL from data.ts -->
+					<a
+						href={live.dashboard.url}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="text-sm font-semibold text-white underline underline-offset-4 {t.linkHover}"
+					>
+						{live.dashboard.text} &rarr;
+					</a>
+					<!-- eslint-enable svelte/no-navigation-without-resolve -->
+					<a
+						href={resolve(live.more.route)}
+						class="text-sm font-semibold text-white underline underline-offset-4 {t.linkHover}"
+					>
+						{live.more.text} &rarr;
+					</a>
+				</div>
 			</div>
 		{/if}
 	</GradientCard>
