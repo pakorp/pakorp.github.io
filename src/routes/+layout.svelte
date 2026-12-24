@@ -7,10 +7,12 @@
 	import Header from '#lib/components/Header.svelte';
 	import Footer from '#lib/components/Footer.svelte';
 	import { personalInfo } from '#lib/data/data.ts';
+	import { OG_IMAGE, SITE_URL } from '#lib/site.ts';
 
 	let { children } = $props();
 	// The same build is served on vilde.dev and GitHub Pages; vilde.dev is the canonical copy.
-	const canonical = $derived(`https://vilde.dev${page.url.pathname}`);
+	const canonical = $derived(`${SITE_URL}${page.url.pathname}`);
+	const image = `${SITE_URL}${OG_IMAGE.path}`;
 </script>
 
 <svelte:head>
@@ -19,6 +21,11 @@
 	<meta property="og:type" content="website" />
 	<meta property="og:site_name" content={personalInfo.basic.name} />
 	<meta property="og:url" content={canonical} />
+	<!-- Link previews (LinkedIn, Slack, Discord, iMessage) need an absolute image URL. -->
+	<meta property="og:image" content={image} />
+	<meta property="og:image:width" content={String(OG_IMAGE.width)} />
+	<meta property="og:image:height" content={String(OG_IMAGE.height)} />
+	<meta property="og:image:alt" content="{personalInfo.basic.name}, {personalInfo.basic.title}" />
 	<meta name="theme-color" content="#0f172a" />
 </svelte:head>
 
