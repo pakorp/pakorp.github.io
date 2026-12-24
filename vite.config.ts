@@ -25,6 +25,10 @@ export default defineConfig({
 				strict: true
 			}),
 
+			// CI builds are named after their commit, so /_app/version.json says what the live site runs
+			// (scripts/check-live.mjs). Elsewhere SvelteKit's default, a timestamp, applies.
+			...(process.env.GITHUB_SHA && { version: { name: process.env.GITHUB_SHA } }),
+
 			prerender: {
 				// The CV PDF is made after the build (scripts/make-cv.mjs), so the prerenderer finds
 				// its links dead. Any other broken link still fails the build.

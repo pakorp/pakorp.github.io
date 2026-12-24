@@ -515,6 +515,11 @@ export const personalInfo: PersonalInfo = {
 						text: 'ADR 0003: quality standards',
 						detail: 'What "done" means for a change, and which checks enforce it.',
 						href: file('docs/adr/0003-quality-standards.md')
+					},
+					{
+						text: 'ADR 0004: check the live site',
+						detail: 'How the live site says which commit it runs, and what is checked daily.',
+						href: file('docs/adr/0004-check-the-live-site.md')
 					}
 				]
 			}

@@ -1,0 +1,29 @@
+name: Live site
+
+# The other workflows check the build. This one checks what visitors get from vilde.dev: every page
+# loads, the security headers match deploy/security-headers.conf, and the site runs the commit main
+# is at. It reports only, and a red run is the alert (docs/adr/0004-check-the-live-site.md).
+on:
+  schedule:
+    - cron: '41 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the script counts the commits between the live one and main
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+
+      # No npm ci: the script uses Node alone.
+      - name: Check vilde.dev
+        run: node scripts/check-live.mjs
