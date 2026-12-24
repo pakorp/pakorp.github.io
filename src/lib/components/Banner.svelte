@@ -25,7 +25,8 @@
 				signal,
 				referrerPolicy: 'no-referrer'
 			});
-			if (!res.ok) return;
+			// Only an SVG is a badge: an HTML error page from a proxy in front of the cluster is not.
+			if (!res.ok || !res.headers.get('content-type')?.includes('svg')) return;
 			const svg = await res.text();
 			const status = parseBadge(svg);
 			if (status) badges[app] = { src: badgeSrc(svg), status };

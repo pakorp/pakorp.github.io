@@ -15,9 +15,15 @@ for (const [path, title, heading] of [
 	});
 }
 
-test('unknown paths get a 404', async ({ page }) => {
+test('unknown paths get a 404 and a page that leads back', async ({ page }) => {
 	const response = await page.goto('/no-such-page');
 	expect(response?.status()).toBe(404);
+	await expect(page).toHaveTitle('404 Page not found | Paul Korp');
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found');
+	await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+	await page.getByRole('link', { name: 'Back to the home page' }).click();
+	await expect(page).toHaveURL('/');
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Paul Korp');
 });
 
 test('navigation links reach every page', async ({ page }) => {

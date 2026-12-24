@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { badgeSrc, isOk, parseBadge } from './badge.ts';
+import { badgeSrc, isOk, MAX_BADGE_CHARS, parseBadge } from './badge.ts';
 
 // Trimmed copies of what badges.vilde.dev/api/badge returns.
 const svg = (left: string, right: string) => `<svg>
@@ -15,6 +15,11 @@ describe('parseBadge', () => {
 
 	it('reads an app that is not found', () => {
 		expect(parseBadge(svg('Not Found', ''))).toEqual({ health: 'Not Found', sync: '' });
+	});
+
+	it('refuses a response too big to be a badge', () => {
+		const padded = svg('Healthy', 'Synced') + ' '.repeat(MAX_BADGE_CHARS);
+		expect(parseBadge(padded)).toBeNull();
 	});
 
 	it('returns null for anything that is not a badge', () => {

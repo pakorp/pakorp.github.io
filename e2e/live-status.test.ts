@@ -43,3 +43,20 @@ test('the whole block stays hidden when the cluster cannot be reached', async ({
 	await expect(page.getByRole('link', { name: /Open the live dashboard/ })).toBeVisible();
 	await expect(page.getByText('Live from the cluster')).toBeHidden();
 });
+
+test('a response that is not an SVG (a proxy error page) is not shown as a badge', async ({
+	page
+}) => {
+	await page.route('https://badges.vilde.dev/api/badge*', (route) =>
+		route.fulfill({
+			status: 200,
+			contentType: 'text/html',
+			headers: { 'access-control-allow-origin': '*' },
+			body: badge('Healthy', 'Synced')
+		})
+	);
+	await page.goto('/');
+	await expect(page.getByRole('link', { name: /Open the live dashboard/ })).toBeVisible();
+	await expect(page.getByText('Live from the cluster')).toBeHidden();
+	await expect(page.getByRole('img', { name: /Healthy/ })).toHaveCount(0);
+});
