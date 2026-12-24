@@ -27,12 +27,18 @@ test('unknown paths get a 404 and a page that leads back', async ({ page }) => {
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Paul Korp');
 });
 
-test('the footer links to how the site is run', async ({ page }) => {
-	await page.goto('/');
-	await page.getByRole('link', { name: 'How this site is run' }).click();
-	await expect(page).toHaveURL('/how-its-run');
-	await expect(page.getByRole('heading', { level: 1 })).toHaveText('How this site is run');
-});
+for (const [where, landmark] of [
+	['the homelab banner', 'main'],
+	['the footer', 'contentinfo']
+] as const) {
+	test(`${where} on the home page links to how the site is run`, async ({ page }) => {
+		await page.goto('/');
+		const link = page.getByRole(landmark).getByRole('link', { name: /how this site is run/i });
+		await link.click();
+		await expect(page).toHaveURL('/how-its-run');
+		await expect(page.getByRole('heading', { level: 1 })).toHaveText('How this site is run');
+	});
+}
 
 test('navigation links reach every page', async ({ page }) => {
 	await page.goto('/');

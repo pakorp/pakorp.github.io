@@ -44,6 +44,8 @@ export interface Banner {
 		badgeBase: string;
 		apps: string[];
 		dashboard: { url: string; text: string };
+		/** A page of this site, shown next to the dashboard link. */
+		more: { route: '/how-its-run'; text: string };
 	};
 }
 /** One line of a panel on the "How this site is run" page; `href` points at the file that enforces it. */
@@ -167,7 +169,8 @@ export const personalInfo: PersonalInfo = {
 			dashboard: {
 				url: 'https://metrics.vilde.dev/',
 				text: 'Open the live dashboard'
-			}
+			},
+			more: { route: '/how-its-run', text: 'See how this site is run' }
 		}
 	},
 
