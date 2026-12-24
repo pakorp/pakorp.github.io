@@ -30,6 +30,15 @@ describe('GitHub Actions workflows', () => {
 		}
 	});
 
+	// Without it a hung step runs for GitHub's default of 6 hours.
+	it.each(workflows)('%s gives every job a timeout', (file) => {
+		const text = readFileSync(join(dir, file), 'utf8');
+		const jobs = (text.match(/^ {4}runs-on:/gm) ?? []).length;
+		const timeouts = (text.match(/^ {4}timeout-minutes:\s*\d+\s*$/gm) ?? []).length;
+		expect(jobs).toBeGreaterThan(0);
+		expect(timeouts, `${file} has ${jobs} jobs but ${timeouts} timeout-minutes`).toBe(jobs);
+	});
+
 	it('keeps the pins up to date through Dependabot', () => {
 		const dependabot = readFileSync(join(process.cwd(), '.github', 'dependabot.yml'), 'utf8');
 		expect(dependabot).toMatch(/package-ecosystem:\s*github-actions/);
