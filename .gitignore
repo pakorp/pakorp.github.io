@@ -1,6 +1,9 @@
 node_modules
 test-results
 
+# Vitest browser-mode screenshots and attachments
+/.vitest
+
 # Build output
 /build
 /.svelte-kit

@@ -14,6 +14,17 @@ const PAGES = ['/', '/projects', '/certs', '/cv'];
 // Performance is the noisiest category, so it has the most slack.
 const FLOORS = { performance: 0.8, accessibility: 0.9, 'best-practices': 0.9, seo: 0.9 };
 
+// A server already on the port would answer waitForServer() while our own `vite preview` exits on
+// --strictPort, and the audit would score whatever build that old server holds.
+const taken = await fetch(`http://localhost:${PORT}/`).then(
+	() => true,
+	() => false
+);
+if (taken) {
+	console.error(`Port ${PORT} is already in use (a leftover vite preview?). Stop it and rerun.`);
+	process.exit(1);
+}
+
 const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], {
 	stdio: 'ignore',
 	// Its own process group: killing just `npx` would leave vite preview running.
