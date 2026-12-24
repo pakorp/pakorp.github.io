@@ -20,6 +20,7 @@ Visible change: attach before/after screenshots of /, /projects and /certs at 14
 - [ ] `npm run verify` passes locally (the pre-push hook runs it; CI runs it again)
 - [ ] Tests added or updated for new behaviour, or "no new behaviour" is true
 - [ ] No new axe violation, and new interactive UI works with a keyboard
+- [ ] A new page is in the page lists of the e2e tests and `scripts/lighthouse.mjs` (`src/routes.spec.ts` names any that is missing)
 - [ ] README, SECURITY.md or code comments updated if setup or behaviour changed
 - [ ] Nothing added that should not be public: secrets, personal data, third-party assets without a licence
 

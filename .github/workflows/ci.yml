@@ -49,6 +49,21 @@ jobs:
       - name: Unit tests
         run: npm run test:unit -- --run
 
+      # Coverage of the unit tests, for information: shown in the job summary and kept as an artifact,
+      # never a pass/fail threshold (docs/adr/0003-quality-standards.md).
+      - name: Unit-test coverage report
+        run: |
+          npm run test:coverage
+          node scripts/coverage-summary.mjs >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: coverage
+          path: coverage/
+          if-no-files-found: ignore
+          retention-days: 7
+
       # The e2e tests build the site and serve it with vite preview.
       - name: Build and end-to-end tests
         run: npm run test:e2e

@@ -55,6 +55,14 @@ export default defineConfig({
 	],
 	test: {
 		expect: { requireAssertions: true },
+		// Reported on every CI run, never enforced: a number is a prompt to look, not a gate
+		// (docs/adr/0003-quality-standards.md).
+		coverage: {
+			provider: 'v8',
+			include: ['src/**/*.{ts,svelte}'],
+			exclude: ['src/**/*.{test,spec}.ts', 'src/**/*.d.ts'],
+			reporter: ['text-summary', 'json-summary', 'lcov', 'html']
+		},
 		projects: [
 			{
 				extends: true,

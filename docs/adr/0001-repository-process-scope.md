@@ -2,6 +2,7 @@
 
 - Status: accepted
 - Date: 2026-12-23
+- Last reviewed: 2026-12-24 (no change to the scope; 0002 and 0003 add to it)
 
 ## Context
 

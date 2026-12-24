@@ -25,3 +25,6 @@ vite.config.ts.timestamp-*
 # Logs
 npm-debug.log*
 lighthouse-reports
+
+# Test coverage report
+coverage
