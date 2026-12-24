@@ -9,6 +9,7 @@ const pages: [path: string, status: number][] = [
 	['/projects', 200],
 	['/certs', 200],
 	['/cv', 200],
+	['/how-its-run', 200],
 	['/no-such-page', 404]
 ];
 

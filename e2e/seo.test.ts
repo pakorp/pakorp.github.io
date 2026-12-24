@@ -3,7 +3,7 @@ import { OG_IMAGE, SITE_URL } from '../src/lib/site.ts';
 
 // What a chat client or crawler sees: each page names the preview image by absolute URL, and the
 // image, the sitemap and robots.txt are really served by the built site.
-for (const path of ['/', '/projects', '/certs', '/cv']) {
+for (const path of ['/', '/projects', '/certs', '/cv', '/how-its-run']) {
 	test(`${path} names the link-preview image`, async ({ page }) => {
 		await page.goto(path);
 		const meta = (property: string) =>

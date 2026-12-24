@@ -5,7 +5,8 @@ for (const [path, title, heading] of [
 	['/', 'Paul Korp | DevOps Enthusiast', 'Paul Korp'],
 	['/certs', 'Certifications | Paul Korp', 'Certifications'],
 	['/projects', 'Projects | Paul Korp', 'Projects'],
-	['/cv', 'CV | Paul Korp', 'Paul Korp']
+	['/cv', 'CV | Paul Korp', 'Paul Korp'],
+	['/how-its-run', 'How this site is run | Paul Korp', 'How this site is run']
 ]) {
 	test(`${path} loads directly with its title and heading`, async ({ page }) => {
 		const response = await page.goto(path);
@@ -24,6 +25,13 @@ test('unknown paths get a 404 and a page that leads back', async ({ page }) => {
 	await page.getByRole('link', { name: 'Back to the home page' }).click();
 	await expect(page).toHaveURL('/');
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Paul Korp');
+});
+
+test('the footer links to how the site is run', async ({ page }) => {
+	await page.goto('/');
+	await page.getByRole('link', { name: 'How this site is run' }).click();
+	await expect(page).toHaveURL('/how-its-run');
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('How this site is run');
 });
 
 test('navigation links reach every page', async ({ page }) => {

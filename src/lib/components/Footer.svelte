@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { personalInfo } from '#lib/data/data.ts';
+	import { resolve } from '$app/paths';
 	import Icon from '#lib/components/icons/Icon.svelte';
 	// Set when the page is prerendered, i.e. the year of the last build.
 	const year = new Date().getFullYear();
@@ -43,7 +44,12 @@
 				© {year}
 				{personalInfo.basic.name} • All Rights Reserved
 			</p>
-			<p class="text-xs text-gray-700">Built with SvelteKit & Tailwind CSS</p>
+			<p class="text-xs text-gray-700">
+				Built with SvelteKit & Tailwind CSS •
+				<a href={resolve('/how-its-run')} class="font-semibold underline underline-offset-2">
+					How this site is run
+				</a>
+			</p>
 		</div>
 	</div>
 </footer>

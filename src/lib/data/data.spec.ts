@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { personalInfo } from './data.ts';
@@ -96,5 +96,36 @@ describe('external URLs', () => {
 
 	it('has a plausible email address', () => {
 		expect(basic.email).toMatch(/^[^\s@]+@[^\s@]+\.[^\s@]+$/);
+	});
+});
+
+// The "How this site is run" page links to files of this repository on GitHub. A renamed or deleted
+// file would leave a dead link on a page whose whole point is that the claims can be checked.
+describe('howItsRun', () => {
+	const { howItsRun } = personalInfo;
+	const hrefs = howItsRun.panels.flatMap((p) => p.items.flatMap((i) => (i.href ? [i.href] : [])));
+	const repoFiles = hrefs
+		.filter((h) => h.startsWith('https://github.com/pakorp/pakorp.github.io/blob/main/'))
+		.map((h) => h.replace('https://github.com/pakorp/pakorp.github.io/blob/main/', ''));
+
+	it('has a pipeline and panels with content', () => {
+		expect(howItsRun.pipeline.length).toBeGreaterThanOrEqual(3);
+		for (const panel of howItsRun.panels) expect(panel.items.length).toBeGreaterThan(0);
+	});
+
+	it.each(hrefs)('%s is an https URL', (href) => {
+		expect(new URL(href).protocol).toBe('https:');
+	});
+
+	it.each(repoFiles)('%s exists in the repository', (path) => {
+		expect(existsSync(join(process.cwd(), path))).toBe(true);
+	});
+
+	it('links every architecture decision record', () => {
+		const adrs = readdirSync(join(process.cwd(), 'docs', 'adr')).filter((f) =>
+			/^\d{4}-.*\.md$/.test(f)
+		);
+		expect(adrs.length).toBeGreaterThan(0);
+		for (const adr of adrs) expect(repoFiles, `no link to ${adr}`).toContain(`docs/adr/${adr}`);
 	});
 });

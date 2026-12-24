@@ -11,6 +11,7 @@ Responsive portfolio and CV built with SvelteKit and Tailwind CSS, showcasing my
 - SvelteKit (Svelte 5) with `adapter-static`; every page is prerendered
 - TypeScript, Tailwind CSS
 - Content lives in one typed data file: `src/lib/data/data.ts`
+- `/how-its-run` explains the delivery pipeline and links the practices to the files behind them
 
 ## Development
 
