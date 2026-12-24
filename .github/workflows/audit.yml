@@ -1,0 +1,39 @@
+name: Dependency audit
+
+# Dependabot alerts cover the dependencies of the default branch, and dependency review covers a
+# pull request's changes. This is the third angle: a weekly `npm audit` of what main installs now,
+# which fails the run (and so shows red on the Actions tab) when a high or critical advisory
+# appears. It also fails when the scope ADR has not been re-read for 100 days. It reports only and is not a required check (docs/adr/0001-repository-process-scope.md).
+on:
+  schedule:
+    - cron: '23 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      # --ignore-scripts: nothing here needs the project's own install scripts, and audit only reads
+      # the lockfile.
+      - run: npm ci --ignore-scripts
+
+      - name: Audit installed packages
+        run: npm audit --audit-level=high
+
+      - name: Verify registry signatures
+        run: npm audit signatures
+
+      # The quarterly re-read of ADR 0001's "Not adopted" table (docs/adr/0003-quality-standards.md).
+      - name: ADR review is current
+        run: node scripts/check-adr-review.mjs

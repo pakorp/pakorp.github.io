@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -75,5 +76,55 @@ describe('Docker base image', () => {
 	it('is pinned by digest, and Dependabot keeps the digest up to date', () => {
 		expect(read('Dockerfile')).toMatch(/^FROM \S+@sha256:[0-9a-f]{64}$/m);
 		expect(read('.github/dependabot.yml')).toMatch(/package-ecosystem:\s*docker/);
+	});
+});
+
+// Statements in the README that a file can contradict (docs/adr/0003-quality-standards.md, item 7).
+describe('README agrees with package.json', () => {
+	it('names the minimum Node version that engines requires', () => {
+		const minimum = JSON.parse(read('package.json')).engines.node.match(/>=\s*([\d.]+)/)?.[1];
+		expect(minimum, 'engines.node has no ">=x.y" minimum').toBeDefined();
+		expect(read('README.md')).toContain(`Needs Node ${minimum}+`);
+	});
+
+	it('lists every npm script it shows in the Development block', () => {
+		const scripts = Object.keys(JSON.parse(read('package.json')).scripts);
+		const shown = [...read('README.md').matchAll(/^npm run ([\w:-]+)/gm)].map((m) => m[1]);
+		expect(shown.length).toBeGreaterThan(5);
+		for (const name of shown) expect(scripts, `README shows "npm run ${name}"`).toContain(name);
+	});
+});
+
+// The quarterly re-read of ADR 0001 is nagged for by a weekly workflow (audit.yml).
+describe('ADR review reminder', () => {
+	const check = (today: string) =>
+		spawnSync('node', ['scripts/check-adr-review.mjs', today], { cwd: root, encoding: 'utf8' });
+	const reviewed = read('docs/adr/0001-repository-process-scope.md').match(
+		/^- Last reviewed: (\d{4}-\d{2}-\d{2})/m
+	)?.[1];
+
+	it('has a valid, non-future "Last reviewed" date in ADR 0001', () => {
+		expect(reviewed).toBeDefined();
+		const date = Date.parse(reviewed!);
+		expect(Number.isNaN(date)).toBe(false);
+		expect(date).toBeLessThanOrEqual(Date.now());
+		expect(date).toBeGreaterThanOrEqual(Date.parse('2026-12-23')); // not before the ADR itself
+	});
+
+	it('passes when the review is recent and fails when it is over 100 days old', () => {
+		const day = (offset: number) =>
+			new Date(Date.parse(reviewed!) + offset * 86_400_000).toISOString().slice(0, 10);
+		expect(check(day(0)).status).toBe(0);
+		expect(check(day(100)).status).toBe(0);
+		const stale = check(day(101));
+		expect(stale.status).toBe(1);
+		expect(stale.stderr).toContain('Re-read its "Not adopted" table');
+	});
+
+	it('runs weekly, with the audit, in .github/workflows/audit.yml', () => {
+		const workflow = read('.github/workflows/audit.yml');
+		expect(workflow).toMatch(/schedule:\s+- cron:/);
+		expect(workflow).toContain('npm audit --audit-level=high');
+		expect(workflow).toContain('node scripts/check-adr-review.mjs');
 	});
 });

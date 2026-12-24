@@ -14,7 +14,7 @@ Responsive portfolio and CV built with SvelteKit and Tailwind CSS, showcasing my
 
 ## Development
 
-Needs Node 22.17+ (SvelteKit 3); CI and the image use Node 24.
+Needs Node 22.18+ (SvelteKit 3); CI and the image use Node 24.
 
 ```sh
 npm ci
@@ -22,6 +22,7 @@ npm run dev        # dev server (the "Download CV" links 404 here: the PDF is ma
 npm run check      # svelte-check
 npm run lint       # prettier + eslint
 npm run test:unit  # vitest (browser tests need: npx playwright install chromium)
+npm run test:coverage # unit tests with a coverage report in coverage/ (reported in CI, never enforced)
 npm run build      # static site in build/, plus the CV PDF (needs: npx playwright install chromium)
 npm run preview    # serves SvelteKit's output, not build/: no CV PDF here (e2e checks build/ instead)
 npm run lighthouse # Lighthouse scores of the built site (run `npm run build` first); fails below the floors in scripts/lighthouse.mjs
@@ -51,7 +52,7 @@ Practices followed here, with their sources: [GitHub flow](https://docs.github.c
 
 ### Security checks and scope
 
-Three more workflows report on every change and weekly, without gating merges: [CodeQL](.github/workflows/codeql.yml) (static analysis of the site and the workflows), [dependency review](.github/workflows/dependency-review.yml) (known-vulnerable dependencies a pull request would add) and the [OpenSSF Scorecard](.github/workflows/scorecard.yml) behind the badge above. Which practices are applied, which are left out and why is recorded in [docs/adr/0001-repository-process-scope.md](docs/adr/0001-repository-process-scope.md).
+Four more workflows report on every change and weekly, without gating merges: [CodeQL](.github/workflows/codeql.yml) (static analysis of the site and the workflows), [dependency review](.github/workflows/dependency-review.yml) (known-vulnerable dependencies a pull request would add), a weekly [`npm audit`](.github/workflows/audit.yml) of what `main` installs, and the [OpenSSF Scorecard](.github/workflows/scorecard.yml) behind the badge above. Which practices are applied, which are left out and why is recorded in [docs/adr/0001-repository-process-scope.md](docs/adr/0001-repository-process-scope.md); what "done" means for a change (tests, the look, error handling, a new page's wiring) is in [docs/adr/0003-quality-standards.md](docs/adr/0003-quality-standards.md).
 
 ### Commits and merging
 
