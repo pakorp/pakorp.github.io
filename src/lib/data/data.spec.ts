@@ -42,3 +42,59 @@ describe('cvUrl', () => {
 		expect(personalInfo.basic.cvUrl).toMatch(/^\/[\w-]+\.pdf$/);
 	});
 });
+
+// The certificates page filters on `date` and `topics`, so a malformed value would silently drop a
+// card from the year chips or invent an empty topic chip.
+describe('certificationsPage entries', () => {
+	it.each(certificationsPage.map((c) => [c.name, c] as const))('%s is well formed', (_, c) => {
+		expect(c.date).toMatch(/^\d{4}$/);
+		expect(Number(c.date)).toBeLessThanOrEqual(new Date().getFullYear());
+		expect(c.topics.length).toBeGreaterThan(0);
+		expect(c.tags.length).toBeGreaterThan(0);
+		for (const label of [c.name, c.issuer, c.description, ...c.topics, ...c.tags]) {
+			expect(label.trim(), 'a blank or space-padded label').toBe(label);
+			expect(label).not.toBe('');
+		}
+		expect(new Set(c.topics).size).toBe(c.topics.length);
+	});
+
+	it('has a unique name per certificate', () => {
+		const names = certificationsPage.map((c) => c.name);
+		expect(new Set(names).size).toBe(names.length);
+	});
+
+	it('lists each certificate in the CV text once, if at all', () => {
+		const { certifications } = personalInfo;
+		expect(new Set(certifications).size).toBe(certifications.length);
+		for (const line of certifications) expect(line.trim()).not.toBe('');
+	});
+});
+
+// Links in the data are opened in a new tab or fetched by the page: plain http would be mixed
+// content on an https site, and a bare path would resolve against the wrong origin.
+describe('external URLs', () => {
+	const { basic, homelabProject, projectsPage } = personalInfo;
+	const urls = [
+		homelabProject.liveStatus?.badgeBase,
+		homelabProject.liveStatus?.dashboard.url,
+		...projectsPage.flatMap((p) => [p.liveUrl, p.githubUrl])
+	].filter((u): u is string => u !== undefined);
+
+	it('lists some URLs to check', () => {
+		expect(urls.length).toBeGreaterThan(3);
+	});
+
+	it.each(urls)('%s is a valid https URL', (url) => {
+		expect(new URL(url).protocol).toBe('https:');
+	});
+
+	// Components add the scheme themselves: https://{github}, https://{linkedin}.
+	it.each([basic.github, basic.linkedin])('%s has no scheme', (host) => {
+		expect(host).toMatch(/^[\w-]+(\.[\w-]+)+\/\S*$/);
+		expect(host).not.toMatch(/^https?:/);
+	});
+
+	it('has a plausible email address', () => {
+		expect(basic.email).toMatch(/^[^\s@]+@[^\s@]+\.[^\s@]+$/);
+	});
+});

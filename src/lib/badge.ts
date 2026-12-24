@@ -8,12 +8,15 @@ export interface BadgeStatus {
 	sync: string;
 }
 
+/** A real badge is about 27 KB. Anything far bigger is not one, so it is never parsed or shown. */
+export const MAX_BADGE_CHARS = 100_000;
+
 const text = (svg: string, id: string) =>
 	svg.match(new RegExp(`<text[^>]*\\bid="${id}"[^>]*>([^<]*)</text>`))?.[1]?.trim() ?? '';
 
 /** Reads the status out of a badge SVG, or null if the text isn't a badge at all. */
 export function parseBadge(svg: string): BadgeStatus | null {
-	if (!svg.includes('id="leftText"')) return null;
+	if (svg.length > MAX_BADGE_CHARS || !svg.includes('id="leftText"')) return null;
 	return { health: text(svg, 'leftText'), sync: text(svg, 'rightText') };
 }
 
