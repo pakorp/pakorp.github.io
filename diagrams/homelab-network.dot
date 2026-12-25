@@ -1,3 +1,5 @@
+// Source of static/img/homelab-diagram.webp. Kept outside static/ so it isn't published.
+// No MAC addresses, public IPs or personal devices in here: the repo is public.
 digraph network {
   // Graph styling
   rankdir=BT;
@@ -20,53 +22,56 @@ digraph network {
     fillcolor=lightyellow; style=filled;
     #switch [label="TP-Link TL-SG605E\nIGMP Snooping\n10.10.10.2\nLink: eth0 (Trunk)", fillcolor=green];
     opnsense [label="OPNSense\n10.10.10.1\nLink: igc0(WAN)", fillcolor="#ff0000e4", shape="cylinder"];
-    pc_vilde [label="PC\n10.10.90.100\ngildedCage.opnsense\nMAC: d8:80:83:80:9b:33\nLink: eth0", fillcolor="yellow"];
+    pc_vilde [label="PC\n10.10.90.100\ngildedCage.opnsense\nLink: eth0", fillcolor="yellow"];
   }
   subgraph cluster_switch{
-    label="VLANs for TL-SG605E 10GB Switch";
+    label="VLANs for TL-SG605E Switch (5x 1GbE, 10Gbps total)";
     vlan10_gateway [label="OPNSense VLAN10\n10.10.20.1", labeljust=1, fillcolor="#ff0000e4", shape="cylinder"];
     vlan20_gateway [label="OPNSense VLAN20\n10.10.30.1", labeljust=1, fillcolor="#ff0000e4", shape="cylinder"];
     vlan40_gateway [label="OPNSense VLAN40\n10.10.40.1", labeljust=1, fillcolor="#ff0000e4", shape="cylinder"];
-    vlan60_gateway [label="OPNSense VLAN60\n10.10.60.1", labeljust=1, fillcolor="#ff0000e4", shape="cylinder"];
     fillcolor=lightgreen; style=filled;
   }
   subgraph cluster_vlan20 {
     label="VLAN20 (10.10.30.0/24, pc-vilde.iptv)";
     fillcolor=lightyellow; style=filled;
-    iptv [label="Arris1113 IPTV Box\n10.10.30.50\narris.iptv\nMAC: d4:04:cd:fa:a4:11\nLink: eth0", fillcolor="lightblue"];
+    iptv [label="Arris1113 IPTV Box\n10.10.30.50\narris.iptv\nLink: eth0", fillcolor="lightblue"];
   }
 
   subgraph cluster_vlan40 {
     label="VLAN40 (10.10.40.0/24, asus)";
     fillcolor=lightyellow; style=filled;
     asus_ap [label="ASUS EA-AC87 (5G)\n10.10.40.2\nea87.asus\nPorts:\n 1 (Switch)\n3 (Printer)\n", fillcolor="#0000ffbc", shape="ellipse"];
-    pc [label="VildePC (WiFi)\n10.10.40.10\ngildedCage.asus\nMAC: d8:80:83:80:9b:33", fillcolor="yellow"];
-    printer [label="Printer\n10.10.40.51\nprinter.asus\nmDNS Enabled\nMAC: ec:8e:b5:bc:c8:91", fillcolor="lightblue"];
-    laptop [label="Laptop\nDHCP\nkood-laptop.asus\nMAC: f8:a2:d6:c9:d2:a7", fillcolor="yellow"];
-    up_laptop [label="UP Laptop\nDHCP\nursula.asus\nMAC: c6:81:9d:04:62:00", fillcolor="yellow"];
+    pc [label="VildePC (WiFi)\n10.10.40.220\ngildedCage.asus", fillcolor="yellow"];
+    printer [label="Printer\n10.10.40.51\nprinter.asus\nmDNS Enabled", fillcolor="lightblue"];
+    laptop [label="Laptop\nDHCP", fillcolor="yellow"];
   }
-  subgraph cluster_vlan60{
-    label="VLAN60 (TBA, proxmox.temp)";
+  subgraph cluster_proxmox {
+    label="Proxmox servers (ring0 storage network, 10GbE)";
     fillcolor=lightyellow; style=filled;
-    cisco_886vaw [label="Cisco 886VAW\nCluster Switch\nL2\nLink: FastEth4", fillcolor=green];
-    sr_350 [label="SR-350 Xeon Server\n10.10.10.3\nsr-350.proxmox\nMAC: XXXX\nLink: eno1", fillcolor="yellow"];
-    hp_z2_g4 [label="HP Z2-G4 Xeon Server\n10.10.10.2\nz2-g4.proxmox\nMAC: XXXX\nLink: eno1", fillcolor="yellow"];
-    ms_01 [label="MS-01 Proxmox\n10.10.100.10\nms-01.proxmox\nMAC: 58:47:ca:7f:76:07\nLink: enp88s0", fillcolor="yellow"];
+    crs305 [label="MikroTik CRS305\nring0 Switch\n10GbE SFP+", fillcolor=green];
+    sr_350 [label="SR-350 Xeon Server\n10.10.20.30\nsr-350.proxmox\nSpare, powered off", fillcolor="lightgrey"];
+    hp_z2_g4 [label="HP Z2-G4 Xeon Server\n10.10.20.20\nz2-g4.proxmox\nZFS mirror: NFS, backups", fillcolor="yellow"];
+    ms_01 [label="MS-01 Proxmox\n10.10.100.10\nms-01.proxmox\nLink: enp89s0", fillcolor="yellow"];
+    k3s [label="K3s cluster (VMs)\n1 control plane + 6 workers\nArgoCD, Traefik, MetalLB, Longhorn", fillcolor="#326ce5", fontcolor=white];
   
   }
   subgraph cluster_vlan10 {
-    label="VLAN10 (10.10.40.0/24, iot)";
-    fillcolor=lightpink; style=filled;
+    label="VLAN10 (10.10.20.0/24, home WiFi)";
+    fillcolor=lightyellow; style=filled;
+    telia_ap [label="Telia X2\nHome WiFi", fillcolor="#0000ffbc", shape="ellipse"];
   }
 
   // External connections
-  ont [label="Huawei HG683 ONT\n176.46.122.81/20\nfe80::62be:b4ff:fe24:b332/64 ", shape=ellipse, fillcolor="#ff7b00"];
+  ont [label="Huawei ONT", shape=ellipse, fillcolor="#ff7b00"];
   internet [label="Internet", shape="cloud", fillcolor="#808080a6"];
   wireguard [label="Wireguard VPN\n10.10.50.0/24", shape=ellipse, fillcolor="#ff7b00"];
+  cloudflare [label="Cloudflare\nDNS + Tunnel", shape=ellipse, fillcolor="#ff7b00"];
   // Connections
   internet -> ont []
   internet -> wireguard [];
-  wireguard -> ont[label=<<b>WireGuard VPN</b>>]
+  wireguard -> opnsense [label=<<b>WireGuard VPN</b>>]
+  internet -> cloudflare [];
+  cloudflare -> k3s [label=<<b>Tunnel (public sites)</b>> style=dashed];
   ont -> opnsense [label=<<b>WAN via Port 1 to igc0</b>>];
   opnsense -> switch [label=<<b>Ethernet via igc1(eth1)</b>>];
   opnsense -> pc_vilde[label=<<b>2.5GbE via igc2(eth2)</b>>];
@@ -76,14 +81,14 @@ digraph network {
   switch -> vlan10_gateway [label=<<b>eth2: VLAN10 Untagged</b>> style=dashed];
   switch -> vlan20_gateway [label=<<b>eth3: VLAN20 Untagged</b>> style=dashed];
   switch -> vlan40_gateway [label=<<b>eth5: VLAN40 Untagged</b>> style=dashed];
-  switch -> vlan60_gateway [label=<<b>eth4: VLAN60 Untagged</b>> style=dashed];
-  cisco_886vaw -> sr_350 [label=<<b>Ethernet</b>>];
-  cisco_886vaw -> hp_z2_g4 [label=<<b>Ethernet</b>>];
-  cisco_886vaw -> ms_01 [label=<<b>Ethernet</b>>];
+  crs305 -> sr_350 [label=<<b>10GbE</b>> style=dashed];
+  crs305 -> hp_z2_g4 [label=<<b>10GbE</b>>];
+  crs305 -> ms_01 [label=<<b>10GbE</b>> dir=both];
+  ms_01 -> k3s [label="hosts"];
+  opnsense -> k3s [label=<<b>BGP (MetalLB)</b>> style=dashed dir=both constraint=false];
+  vlan10_gateway -> telia_ap [label="VLAN10 Untagged"];
   vlan40_gateway -> asus_ap [label=""];
-  vlan60_gateway -> cisco_886vaw;
   asus_ap -> pc [label="WiFi"];
   asus_ap -> printer [label="Ethernet"];
   asus_ap -> laptop [label="WiFi"];
-  asus_ap -> up_laptop [label="WiFi"];
 }
