@@ -34,7 +34,7 @@ digraph network {
   subgraph cluster_vlan20 {
     label="VLAN20 (10.10.30.0/24, pc-vilde.iptv)";
     fillcolor=lightyellow; style=filled;
-    iptv [label="Arris1113 IPTV Box\n10.10.30.50\narris.iptv\nLink: eth0", fillcolor="lightblue"];
+    iptv [label="Sony Smart TV\n10.10.30.52\nsony-tv.iptv\nLink: eth0", fillcolor="lightblue"];
   }
 
   subgraph cluster_vlan40 {
