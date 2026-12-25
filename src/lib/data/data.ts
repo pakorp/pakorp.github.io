@@ -156,7 +156,7 @@ export const personalInfo: PersonalInfo = {
 			src: '/img/homelab-diagram.webp',
 			alt: 'Homelab network architecture diagram',
 			width: 3000,
-			height: 1546,
+			height: 1535,
 			zoom: true
 		},
 		tags: ['OPNSense', 'Proxmox VE', 'K3s', 'Kubernetes', 'Network Architecture'],
