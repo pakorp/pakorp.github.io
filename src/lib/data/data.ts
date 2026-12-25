@@ -151,12 +151,12 @@ export const personalInfo: PersonalInfo = {
 		title: '🔧 Homelab Infrastructure',
 		subtitle: 'OPNSense Router + Proxmox K3s Cluster',
 		description:
-			'Built a production-grade homelab to develop enterprise DevOps skills. Designed and deployed a high-availability K3s cluster across 3 Proxmox nodes, BGP peering with WAN point for ingress routes. Implemented GitOps-centric workflows with IaC: orchestration, automated provisioning, and ArgoCD with Helm charts as cluster building blocks. Achieved automated, version-controlled infrastructure that demonstrates an understanding of scalable cloud-native architectures.',
+			'Built a production-grade homelab to develop enterprise DevOps skills. Designed and deployed a 7-node K3s cluster on Proxmox with a separate 10GbE storage host, BGP peering with WAN point for ingress routes. Implemented GitOps-centric workflows with IaC: orchestration, automated provisioning, and ArgoCD with Helm charts as cluster building blocks. Achieved automated, version-controlled infrastructure that demonstrates an understanding of scalable cloud-native architectures.',
 		image: {
 			src: '/img/homelab-diagram.webp',
 			alt: 'Homelab network architecture diagram',
 			width: 3000,
-			height: 1795,
+			height: 1546,
 			zoom: true
 		},
 		tags: ['OPNSense', 'Proxmox VE', 'K3s', 'Kubernetes', 'Network Architecture'],
@@ -199,7 +199,7 @@ export const personalInfo: PersonalInfo = {
 	highlights: [
 		{ value: '1000s', label: 'of stakeholders in the release programme I help govern' },
 		{ value: '#1', label: 'of 90+ developers in kood/Jõhvi Batch 4' },
-		{ value: '3 nodes', label: 'HA K3s cluster on Proxmox, run with GitOps' },
+		{ value: '7 nodes', label: 'K3s cluster on Proxmox, run with GitOps' },
 		{ value: '~€250k', label: 'in losses prevented through root cause analysis' }
 	],
 
@@ -598,7 +598,7 @@ export const personalInfo: PersonalInfo = {
 		{
 			name: 'Homelab Infrastructure (WIP)',
 			description:
-				'Enterprise-grade homelab featuring OPNSense router and K3s cluster on Proxmox VE9 across 3 nodes. Implements GitOps principles, orchestration and provisioning. Cluster uses Helm charts and ArgoCD as a foundation.',
+				'Enterprise-grade homelab featuring OPNSense router and 7-node K3s cluster on Proxmox VE9. Implements GitOps principles, orchestration and provisioning. Cluster uses Helm charts and ArgoCD as a foundation.',
 			imageUrl: '/img/homelab-diagram.webp',
 			// status.vilde.dev is behind Authentik (private); the public view is the Grafana dashboard.
 			liveUrl: 'https://metrics.vilde.dev/',
